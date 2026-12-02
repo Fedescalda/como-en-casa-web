@@ -4,6 +4,8 @@ Proyecto base: React + Vite + TypeScript + Tailwind CSS v4, con GSAP (`gsap`, `@
 
 ## Scripts
 
+Requiere Node `^20.19.0 || >=22.12.0`.
+
 ```sh
 npm install
 npm run dev      # servidor de desarrollo
