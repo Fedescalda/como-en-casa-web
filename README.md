@@ -1,0 +1,27 @@
+# Como en casa — web
+
+Proyecto base: React + Vite + TypeScript + Tailwind CSS v4, con GSAP (`gsap`, `@gsap/react`) y Lenis instalados.
+
+## Scripts
+
+```sh
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # chequeo de tipos + build de producción
+npm run lint     # oxlint
+npm run preview  # sirve el build
+```
+
+## Skills de agente
+
+Las skills del repo están en `.agents/skills/` (carpeta que lee Codex) y se gestionan con el CLI de skills (`npx skills`). `skills-lock.json` fija el origen y el commit de cada una; para restaurarlas: `npx skills install`.
+
+| Skill | Origen | Para qué |
+| --- | --- | --- |
+| `find-skills` | vercel-labs/skills | Buscar e instalar más skills |
+| `audit` (unslop) | 0design/unslop-skill | Auditoría de diseño de interfaces ("slop"); escribe planes en `plans/` |
+| `gsap-core`, `gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-performance` | greensock/gsap-skills (oficial) | GSAP, `useGSAP`, ScrollTrigger, timelines y rendimiento |
+| `cinematic-gsap-lenis-motion-system` | mengto/skills | Integración GSAP + ScrollTrigger + Lenis |
+| `react-bits` | philotheephilix/reactbits.dev-skill | Traer componentes de React Bits desde su registro oficial |
+| `frontend-design` | anthropics/skills | Dirección de diseño frontend |
+| `web-design-guidelines` | vercel-labs/agent-skills | Revisión contra las Web Interface Guidelines |
