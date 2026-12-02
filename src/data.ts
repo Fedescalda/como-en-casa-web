@@ -16,6 +16,6 @@ export type Plato = {
 
 export const NEGOCIO = negocio as typeof negocio & { horarios: Horarios; viandas: { facturacion: boolean | null } }
 export const CARTA = carta as { id: string; nombre: string; platos: Plato[] }[]
-export const MENU_DEL_DIA: Plato = { id: 'menu-del-dia', ...menuDelDia, unidad: menuDelDia.unidad as Plato['unidad'] }
+export const MENU_DEL_DIA: Plato & { fecha: string } = { id: 'menu-del-dia', ...menuDelDia, unidad: menuDelDia.unidad as Plato['unidad'] }
 export const PROMOS = promos
 export const OPINIONES = opiniones as { nombre: string; estrellas: number; texto: string }[]

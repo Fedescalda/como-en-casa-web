@@ -20,9 +20,11 @@ export function Viandas() {
 
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const f = new FormData(e.currentTarget)
+    const vacio = (['empresa', 'contacto', 'zona'] as const).find((k) => !String(f.get(k)).trim())
+    if (vacio) return setError(`Completá ${vacio === 'zona' ? 'la zona de entrega' : vacio === 'empresa' ? 'el nombre de la empresa' : 'tu nombre'}.`)
     if (!dias.length) return setError('Elegí al menos un día de la semana.')
     setError('')
-    const f = new FormData(e.currentTarget)
     const texto = [
       'Hola! Quiero cotizar viandas para empresa:',
       `Empresa: ${f.get('empresa')}`,
@@ -83,11 +85,11 @@ export function Viandas() {
                   </label>
                 ))}
               </div>
-              {error && <p role="alert" className="mt-2 text-sm font-semibold text-error">{error}</p>}
             </fieldset>
             <label className="block font-medium">Zona o dirección de entrega
               <input name="zona" required placeholder="Ej.: Parque Industrial" className={estilos.campo} />
             </label>
+            {error && <p role="alert" className="text-sm font-semibold text-error">{error}</p>}
             <button type="submit" className={`${estilos.oscuro} mt-2 w-full`}>
               <IconoWhatsApp /> Enviar por WhatsApp
             </button>

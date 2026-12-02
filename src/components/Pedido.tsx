@@ -69,11 +69,11 @@ export function Pedido() {
         <IconoWhatsApp className="size-7" />
       </a>
 
-      {items.length > 0 && !abierto && (
+      {items.length > 0 && (
         <button
           type="button"
           onClick={() => setAbierto(true)}
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-22 z-40 flex min-h-14 items-center justify-between rounded-full bg-espresso px-5 font-semibold text-crema antialiased shadow-capa sm:right-auto sm:min-w-80"
+          className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-22 z-40 flex min-h-14 items-center justify-between rounded-full bg-espresso px-5 font-semibold text-crema antialiased shadow-capa sm:right-auto sm:min-w-80`}
         >
           <span>Ver pedido ({items.length})</span>
           <span>{pesos(t.total)}</span>

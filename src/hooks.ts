@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
 import { ahoraAR } from './lib/logic'
 
-/** Hora argentina, actualizada cada minuto (para el cartel Abierto/Cerrado). */
+/** Hora argentina, actualizada al empezar cada minuto (cartel Abierto/Cerrado, descuento del día). */
 export function useAhora() {
   const [ahora, setAhora] = useState(ahoraAR)
   useEffect(() => {
-    const t = setInterval(() => setAhora(ahoraAR()), 60_000)
-    return () => clearInterval(t)
+    let t: ReturnType<typeof setTimeout>
+    const tick = () => {
+      setAhora(ahoraAR())
+      t = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
+    }
+    t = setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
+    return () => clearTimeout(t)
   }, [])
   return ahora
 }
