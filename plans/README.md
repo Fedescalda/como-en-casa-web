@@ -4,14 +4,14 @@ Auditoría del 2 de diciembre de 2026. Canon public-2026.11.06-1, checksum 2ff9c
 
 | Orden | Plan | Flags | Estado |
 |---|---|---|---|
-| 1 | 002-tokens-de-color-sueltos | TOUCHES-DS | pendiente |
-| 2 | 006-feedback-al-tocar | TOUCHES-DS | pendiente |
-| 3 | 007-tipografia-detalles | TOUCHES-DS | pendiente |
-| 4 | 001-opiniones-de-ejemplo | — | pendiente |
-| 5 | 003-hover-de-platos | — | pendiente |
-| 6 | 004-dominio-de-ejemplo-en-seo | — | pendiente |
-| 7 | 005-areas-tactiles | — | pendiente |
-| 8 | 008-lineas-entre-filas | — | pendiente |
+| 1 | 002-tokens-de-color-sueltos | TOUCHES-DS | aplicado (a362f92) |
+| 2 | 006-feedback-al-tocar | TOUCHES-DS | aplicado (a362f92) |
+| 3 | 007-tipografia-detalles | TOUCHES-DS | aplicado (a362f92) |
+| 4 | 001-opiniones-de-ejemplo | — | aplicado (a362f92) |
+| 5 | 003-hover-de-platos | — | aplicado (a362f92) |
+| 6 | 004-dominio-de-ejemplo-en-seo | — | aplicado (a362f92) |
+| 7 | 005-areas-tactiles | — | aplicado (a362f92) |
+| 8 | 008-lineas-entre-filas | — | aplicado (a362f92) |
 
 Revisado y sin hallazgo: logo real (ST-13), sin grillas de íconos (DEC-8), contraste del texto atenuado (DEC-6, XP-18), radios anidados (KR-1), sin notas de servicio (US-009, XP-34), fechas límite reales y no urgencia falsa (LK-01), Lenis en JS con anclas (KR-18).
 
