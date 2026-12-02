@@ -3,6 +3,7 @@
 Este repo lo trabajan Claude Code y Codex. Ambos siguen este archivo.
 
 ## Siempre
+- Hablale al usuario siempre en español.
 - Usá la skill **ponytail** (nivel full) en toda tarea de código: el cambio más chico que resuelve todo.
 - Para revisar el trabajo del otro agente, usá **ponytail-review**.
 - Antes de dar por terminado un cambio: `npm run build` y `npm run lint` sin errores.
