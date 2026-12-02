@@ -13,6 +13,11 @@
   --color-oliva: #56622a;
   --color-pizarra: #263028;
   --color-tiza: #f1ece0;
+  --color-marco: #6b4a2e;
+  --color-whatsapp: #25d366;
+  --color-error: #9b2c1d;
+
+  --shadow-capa: 0 8px 20px -6px rgb(42 24 15 / 0.45);
 
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-tiza: 'Caveat', cursive;
@@ -24,7 +29,11 @@ html {
 }
 
 body {
-  @apply bg-crema text-espresso font-sans antialiased;
+  @apply bg-crema text-espresso font-sans;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 :focus-visible {

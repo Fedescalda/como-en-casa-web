@@ -8,7 +8,7 @@ import { Foto, IconoWhatsApp } from './ui'
 export function Hero() {
   const promo = promosActivas(PROMOS, useAhora().fecha)[0]
   return (
-    <section id="inicio" className="bg-chocolate text-crema">
+    <section id="inicio" className="bg-chocolate antialiased text-crema">
       {promo && (
         <a href="#promos" className="block bg-mostaza px-4 py-2.5 text-center text-sm font-semibold text-espresso">
           Ya tomamos encargos de {promo.titulo}. Mirá qué preparamos
@@ -19,7 +19,6 @@ export function Hero() {
           <Foto src="/fotos/empanadas" alt="Bandeja de empanadas caseras recién horneadas" prioridad className="aspect-[4/3] w-full md:aspect-[4/5]" />
         </div>
         <div className="px-4 sm:px-6 md:px-0">
-          <p data-hero-item className="font-tiza text-2xl text-mostaza">Rotisería en Villa Constitución desde hace más de {NEGOCIO.anios} años</p>
           <SplitText
             tag="h1"
             text="Comida casera como en casa"
@@ -30,10 +29,10 @@ export function Hero() {
             delay={70}
             duration={0.9}
             textAlign="left"
-            className="mt-2 block text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+            className="block text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl"
           />
           <p data-hero-item className="mt-5 max-w-md text-lg text-crema/85">
-            Cocinamos todos los días, en familia. Pedí para hoy, encargá para tu equipo o reservá la comida de las fiestas.
+            Hace más de {NEGOCIO.anios} años que cocinamos en familia en Villa Constitución. Pedí para hoy, encargá para tu equipo o reservá la comida de las fiestas.
           </p>
           <div data-hero-item data-hero-ctas className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={waLink(NEGOCIO.whatsapp, 'Hola! Quiero hacer un pedido.')} target="_blank" rel="noopener" className={estilos.primario}>

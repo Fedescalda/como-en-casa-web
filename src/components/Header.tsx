@@ -24,7 +24,7 @@ export function EstadoAbierto({ className = '' }: { className?: string }) {
 export function Header() {
   const { items, setAbierto } = useCart()
   return (
-    <header className="sticky top-0 z-30 bg-chocolate/95 text-crema backdrop-blur">
+    <header className="sticky top-0 z-30 bg-chocolate/95 text-crema antialiased backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
         <a href="#inicio" className="shrink-0">
           <img src="/logo.webp" alt="Como en Casa, comida tradicional" width="460" height="420" className="h-14 w-auto" />
@@ -43,7 +43,7 @@ export function Header() {
           className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-crema/40 px-4 text-sm font-semibold hover:bg-crema/10 lg:ml-4"
         >
           Pedido
-          <span className="grid min-w-6 place-items-center rounded-full bg-caramelo px-1.5 text-espresso tabular-nums">{items.length}</span>
+          <span className="grid min-w-6 place-items-center rounded-full bg-caramelo px-1.5 text-espresso">{items.length}</span>
         </button>
       </div>
     </header>

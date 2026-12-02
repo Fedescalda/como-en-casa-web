@@ -64,7 +64,7 @@ export function Pedido() {
         aria-label="Escribinos por WhatsApp"
         aria-hidden={ctaVisible}
         tabIndex={ctaVisible ? -1 : 0}
-        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_8px_20px_-6px_rgb(0_0_0/0.45)] transition duration-300 hover:scale-105 ${ctaVisible ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-papel shadow-capa transition duration-300 hover:scale-105 ${ctaVisible ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
       >
         <IconoWhatsApp className="size-7" />
       </a>
@@ -73,10 +73,10 @@ export function Pedido() {
         <button
           type="button"
           onClick={() => setAbierto(true)}
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-22 z-40 flex min-h-14 items-center justify-between rounded-full bg-espresso px-5 font-semibold text-crema shadow-[0_8px_20px_-6px_rgb(0_0_0/0.45)] sm:right-auto sm:min-w-80"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-22 z-40 flex min-h-14 items-center justify-between rounded-full bg-espresso px-5 font-semibold text-crema antialiased shadow-capa sm:right-auto sm:min-w-80"
         >
           <span>Ver pedido ({items.length})</span>
-          <span className="tabular-nums">{pesos(t.total)}</span>
+          <span>{pesos(t.total)}</span>
         </button>
       )}
 
@@ -100,12 +100,12 @@ export function Pedido() {
           </div>
         ) : (
           <form onSubmit={enviar} className="px-5 pb-6">
-            <ul className="divide-y divide-espresso/10">
+            <ul className="space-y-1">
               {items.map((i) => (
-                <li key={i.plato.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                <li key={i.plato.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div>
                     <p className="font-semibold">{i.plato.nombre}</p>
-                    <p className="text-sm opacity-70 tabular-nums">{pesos((i.plato.precio ?? 0) * i.cantidad)}</p>
+                    <p className="text-sm opacity-70">{pesos((i.plato.precio ?? 0) * i.cantidad)}</p>
                   </div>
                   <Stepper plato={i.plato} />
                 </li>
@@ -151,7 +151,7 @@ export function Pedido() {
               <textarea name="notas" rows={2} placeholder="Ej.: sin sal, tocar timbre 2B" className={estilos.campo} />
             </label>
 
-            <dl className="mt-5 space-y-1 rounded-2xl bg-papel p-4 tabular-nums">
+            <dl className="mt-5 space-y-1 rounded-2xl bg-papel p-4">
               {pct > 0 && (
                 <>
                   <div className="flex justify-between"><dt>Subtotal</dt><dd>{pesos(t.subtotal)}</dd></div>
@@ -170,7 +170,7 @@ export function Pedido() {
             <button type="submit" className={`${estilos.primario} mt-5 w-full`}>
               <IconoWhatsApp /> Enviar pedido por WhatsApp
             </button>
-            <button type="button" onClick={vaciar} className="mt-3 w-full py-2 text-sm underline underline-offset-4 opacity-70">Vaciar pedido</button>
+            <button type="button" onClick={vaciar} className="mt-3 min-h-11 w-full text-sm underline underline-offset-4 opacity-70">Vaciar pedido</button>
           </form>
         )}
       </dialog>

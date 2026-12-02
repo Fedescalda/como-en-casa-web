@@ -23,7 +23,7 @@ export function Stepper({ plato, oscuro = false }: { plato: Plato; oscuro?: bool
       <button
         type="button"
         onClick={() => cambiar(plato, 1)}
-        className={`min-h-11 rounded-full px-5 text-sm font-semibold transition-colors ${oscuro ? 'bg-tiza text-pizarra hover:bg-mostaza' : 'bg-espresso text-crema hover:bg-chocolate'}`}
+        className={`min-h-11 rounded-full px-5 text-sm font-semibold transition-[transform,background-color] duration-150 active:scale-[0.96] ${oscuro ? 'bg-tiza text-pizarra hover:bg-mostaza' : 'bg-espresso text-crema hover:bg-chocolate'}`}
       >
         Agregar <span className="sr-only">{plato.nombre}</span>
       </button>
@@ -31,11 +31,11 @@ export function Stepper({ plato, oscuro = false }: { plato: Plato; oscuro?: bool
 
   return (
     <div className={`inline-flex items-center rounded-full border ${borde}`}>
-      <button type="button" onClick={() => cambiar(plato, -1)} className="size-11 text-xl" aria-label={`Sacar ${plato.nombre}`}>−</button>
-      <span className="min-w-14 text-center text-sm font-semibold tabular-nums" aria-live="polite">
+      <button type="button" onClick={() => cambiar(plato, -1)} className="size-11 text-xl transition-transform duration-150 active:scale-[0.96]" aria-label={`Sacar ${plato.nombre}`}>−</button>
+      <span className="min-w-14 text-center text-sm font-semibold" aria-live="polite">
         {cantidadTexto(cantidad, plato.unidad)}
       </span>
-      <button type="button" onClick={() => cambiar(plato, 1)} className="size-11 text-xl" aria-label={`Sumar ${plato.nombre}`}>+</button>
+      <button type="button" onClick={() => cambiar(plato, 1)} className="size-11 text-xl transition-transform duration-150 active:scale-[0.96]" aria-label={`Sumar ${plato.nombre}`}>+</button>
     </div>
   )
 }

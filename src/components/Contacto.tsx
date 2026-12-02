@@ -16,14 +16,14 @@ const diasDescuento = NEGOCIO.descuentoEfectivo.dias.map((d) => NOMBRE[d as Dia]
 export function Contacto() {
   const { dia: hoy, fecha } = useAhora()
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-chocolate px-4 py-16 text-crema sm:px-6 md:py-24">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-chocolate antialiased px-4 py-16 text-crema sm:px-6 md:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
         <div>
           <h2 id="contacto-titulo" className="text-3xl font-bold tracking-tight md:text-5xl">Vení o pedí</h2>
           <address className="mt-4 text-lg not-italic">
             {NEGOCIO.direccion}<br />{NEGOCIO.ciudad}, {NEGOCIO.provincia}
           </address>
-          <a href={comoLlegar} target="_blank" rel="noopener" className="mt-1 inline-block font-semibold text-mostaza underline underline-offset-4">Cómo llegar</a>
+          <a href={comoLlegar} target="_blank" rel="noopener" className="mt-1 inline-flex min-h-11 items-center font-semibold text-mostaza underline underline-offset-4">Cómo llegar</a>
 
           <div className="mt-8 flex items-center gap-3">
             <h3 className="text-xl font-bold">Horarios</h3>
@@ -34,7 +34,7 @@ export function Contacto() {
               {[...DIAS.slice(1), DIAS[0]].map((d) => (
                 <tr key={d} className={d === hoy ? 'font-bold text-mostaza' : 'text-crema/85'}>
                   <th scope="row" className="py-1 pr-4 font-[inherit]">{NOMBRE[d]}{d === hoy && <span className="sr-only"> (hoy)</span>}</th>
-                  <td className="py-1 tabular-nums">
+                  <td className="py-1">
                     {NEGOCIO.horarios[d].length ? NEGOCIO.horarios[d].map(([a, b]) => `${a} a ${b}`).join(' y ') : 'Cerrado'}
                   </td>
                 </tr>

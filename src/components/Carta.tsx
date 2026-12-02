@@ -10,7 +10,7 @@ export function Carta() {
         <ul className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
           {CARTA.map((c) => (
             <li key={c.id} className="shrink-0">
-              <a href={`#cat-${c.id}`} className="block rounded-full border border-espresso/20 px-4 py-2 text-sm font-semibold hover:border-caramelo hover:bg-caramelo/10">
+              <a href={`#cat-${c.id}`} className="flex min-h-11 items-center rounded-full border border-espresso/20 px-4 text-sm font-semibold hover:border-caramelo hover:bg-caramelo/10">
                 {c.nombre}
               </a>
             </li>
@@ -27,13 +27,17 @@ export function Carta() {
                 <li
                   key={p.id}
                   data-reveal-item
-                  className="flex min-h-24 items-center gap-4 rounded-2xl bg-crema p-3 transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgb(42_24_15/0.5)]"
+                  className="group flex min-h-24 items-center gap-4 rounded-2xl bg-crema p-3"
                 >
-                  {p.foto && <Foto src={p.foto} alt="" sizes="96px" className="size-20 shrink-0 rounded-xl sm:size-24" />}
+                  {p.foto && (
+                    <div className="size-20 shrink-0 overflow-hidden rounded-xl sm:size-24">
+                      <Foto src={p.foto} alt="" sizes="96px" className="size-full transition-transform duration-500 ease-out group-hover:scale-106 motion-reduce:transition-none" />
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <p className="leading-snug font-semibold text-pretty">{p.nombre}</p>
                     {p.descripcion && <p className="text-sm opacity-70">{p.descripcion}</p>}
-                    <p className="mt-1 text-sm font-semibold text-chocolate tabular-nums">{precioTexto(p)}</p>
+                    <p className="mt-1 text-sm font-semibold text-chocolate">{precioTexto(p)}</p>
                     <div className="mt-2"><Stepper plato={p} /></div>
                   </div>
                 </li>

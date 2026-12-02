@@ -35,7 +35,7 @@ export function Viandas() {
   }
 
   return (
-    <section id="viandas" aria-labelledby="viandas-titulo" className="bg-chocolate px-4 py-16 text-crema sm:px-6 md:py-24">
+    <section id="viandas" aria-labelledby="viandas-titulo" className="bg-chocolate antialiased px-4 py-16 text-crema sm:px-6 md:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
         <div>
           <h2 id="viandas-titulo" className="text-3xl font-bold tracking-tight text-balance md:text-5xl">Viandas para empresas</h2>
@@ -77,13 +77,13 @@ export function Viandas() {
                       checked={dias.includes(d)}
                       onChange={(e) => setDias((v) => (e.target.checked ? DIAS.filter((x) => x === d || v.includes(x)) : v.filter((x) => x !== d)))}
                     />
-                    <span className="block rounded-full border border-espresso/25 px-4 py-2 text-sm peer-checked:border-chocolate peer-checked:bg-chocolate peer-checked:text-crema peer-focus-visible:outline-3 peer-focus-visible:outline-caramelo">
+                    <span className="flex min-h-11 items-center rounded-full border border-espresso/25 px-4 text-sm peer-checked:border-chocolate peer-checked:bg-chocolate peer-checked:text-crema peer-focus-visible:outline-3 peer-focus-visible:outline-caramelo">
                       {d}
                     </span>
                   </label>
                 ))}
               </div>
-              {error && <p role="alert" className="mt-2 text-sm font-semibold text-[#9b2c1d]">{error}</p>}
+              {error && <p role="alert" className="mt-2 text-sm font-semibold text-error">{error}</p>}
             </fieldset>
             <label className="block font-medium">Zona o dirección de entrega
               <input name="zona" required placeholder="Ej.: Parque Industrial" className={estilos.campo} />

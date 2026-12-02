@@ -14,7 +14,7 @@ function seoLocal(): Plugin {
     description: 'Rotisería en Villa Constitución: comida casera, menú del día, viandas para empresas y encargos para fiestas.',
     servesCuisine: ['Comida casera', 'Rotisería', 'Comida argentina'],
     telephone: `+${negocio.whatsapp}`,
-    url: negocio.sitio,
+    ...(negocio.sitio && { url: negocio.sitio, hasMenu: `${negocio.sitio}/#carta` }),
     image: `${negocio.sitio}/og.jpg`,
     priceRange: '$$',
     address: {
@@ -29,12 +29,13 @@ function seoLocal(): Plugin {
     openingHours: Object.entries(negocio.horarios).flatMap(([dia, turnos]) =>
       turnos.map(([desde, hasta]) => `${DIAS[dia as keyof typeof DIAS]} ${desde}-${hasta}`),
     ),
-    hasMenu: `${negocio.sitio}/#carta`,
   }
   return {
     name: 'seo-local',
     transformIndexHtml: (html) =>
       html
+        // sin dominio todavía: no publicar un canonical falso
+        .replace(negocio.sitio ? '' : /\s*<link rel="canonical"[^>]*>/, '')
         .replaceAll('%SITIO%', negocio.sitio)
         .replace('</head>', `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n</head>`),
   }
