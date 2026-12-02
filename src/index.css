@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource/caveat/600.css';
+@import '@fontsource/caveat/latin-600.css';
 
 /* Colores tomados del logo y los flyers de Como en Casa */
 @theme {

@@ -85,6 +85,7 @@ export function Pedido() {
         onClose={() => setAbierto(false)}
         onClick={(e) => e.target === dialog.current && setAbierto(false)}
         aria-labelledby="pedido-titulo"
+        data-lenis-prevent
         className="m-0 mt-auto max-h-[92svh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-3xl bg-crema p-0 text-espresso backdrop:bg-espresso/60 sm:m-auto sm:max-w-lg sm:rounded-3xl"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between bg-crema px-5 pt-5 pb-3">

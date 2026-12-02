@@ -1,4 +1,5 @@
 import { estilos } from '../estilos'
+import SplitText from './reactbits/SplitText/SplitText'
 import { NEGOCIO, PROMOS } from '../data'
 import { promosActivas, waLink } from '../lib/logic'
 import { useAhora } from '../hooks'
@@ -19,9 +20,18 @@ export function Hero() {
         </div>
         <div className="px-4 sm:px-6 md:px-0">
           <p data-hero-item className="font-tiza text-2xl text-mostaza">Rotisería en Villa Constitución desde hace más de {NEGOCIO.anios} años</p>
-          <h1 data-hero-titulo className="mt-2 text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Comida casera como en casa
-          </h1>
+          <SplitText
+            tag="h1"
+            text="Comida casera como en casa"
+            splitType="words"
+            effect="rise"
+            mask
+            trigger="load"
+            delay={70}
+            duration={0.9}
+            textAlign="left"
+            className="mt-2 block text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+          />
           <p data-hero-item className="mt-5 max-w-md text-lg text-crema/85">
             Cocinamos todos los días, en familia. Pedí para hoy, encargá para tu equipo o reservá la comida de las fiestas.
           </p>
