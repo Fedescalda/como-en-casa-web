@@ -49,3 +49,6 @@ export const waLink = (numero: string, texto: string) =>
 
 /** Los platos por kilo se piden de a medio kilo; el resto, por unidad. */
 export const paso = (p: { unidad: Linea['unidad'] }) => (p.unidad === 'kg' ? 0.5 : 1)
+
+export const precioTexto = (p: { precio: number | null; unidad: Linea['unidad'] }) =>
+  p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${p.unidad === 'kg' ? 'el kg' : 'c/u'}`
