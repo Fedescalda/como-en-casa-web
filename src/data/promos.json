@@ -1,0 +1,22 @@
+[
+  {
+    "id": "navidad-2026",
+    "titulo": "Navidad y Fin de Año",
+    "bajada": "Encargá con tiempo y llegá a la mesa sin cocinar. Preparamos todo como para la familia.",
+    "inicio": "2026-11-25",
+    "fin": "2026-12-31",
+    "limites": [
+      "Navidad: hasta el 20 de diciembre",
+      "Año Nuevo: hasta el 28 de diciembre"
+    ],
+    "items": [
+      "Vitel toné",
+      "Matambre arrollado",
+      "Lechón",
+      "Ensaladas",
+      "Postres"
+    ],
+    "foto": "/fotos/matambre-cerdo",
+    "mensaje": "Hola! Quiero encargar para las fiestas:"
+  }
+]

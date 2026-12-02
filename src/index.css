@@ -1,1 +1,33 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/caveat/600.css';
+
+/* Colores tomados del logo y los flyers de Como en Casa */
+@theme {
+  --color-chocolate: #45291c;
+  --color-espresso: #2a180f;
+  --color-crema: #f7ebd7;
+  --color-papel: #fff8ec;
+  --color-caramelo: #d98c3a;
+  --color-mostaza: #f2c14e;
+  --color-oliva: #56622a;
+  --color-pizarra: #263028;
+  --color-tiza: #f1ece0;
+
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-tiza: 'Caveat', cursive;
+}
+
+html {
+  scroll-padding-top: 4.5rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-crema text-espresso font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-caramelo);
+  outline-offset: 2px;
+}

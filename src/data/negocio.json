@@ -1,0 +1,34 @@
+{
+  "nombre": "Rotisería Como en Casa",
+  "ciudad": "Villa Constitución",
+  "provincia": "Santa Fe",
+  "direccion": "Presbítero Daniel Segundo 965",
+  "whatsapp": "5493400446440",
+  "telefonoVisible": "3400 446440",
+  "instagram": "comoencasa20",
+  "zonaDelivery": "Toda Villa Constitución",
+  "anios": 15,
+  "horarios": {
+    "lunes": [["10:00", "14:00"], ["19:00", "22:00"]],
+    "martes": [["10:00", "14:00"], ["19:00", "22:00"]],
+    "miercoles": [["10:00", "14:00"], ["19:00", "22:00"]],
+    "jueves": [["10:00", "14:00"], ["19:00", "22:00"]],
+    "viernes": [["10:00", "14:00"], ["19:00", "22:00"]],
+    "sabado": [["10:00", "14:00"]],
+    "domingo": []
+  },
+  "descuentoEfectivo": {
+    "porcentaje": 10,
+    "dias": ["miercoles", "jueves", "viernes", "sabado"]
+  },
+  "viandas": {
+    "precio": 9000,
+    "incluye": ["Plato principal y guarnición", "Bebida (gaseosa o agua)", "Condimentos", "Cubiertos"],
+    "facturacion": null
+  },
+  "google": {
+    "verResenas": "https://www.google.com/maps/search/?api=1&query=Rotiser%C3%ADa+Como+en+Casa+Villa+Constituci%C3%B3n",
+    "dejarResena": "https://www.google.com/maps/search/?api=1&query=Rotiser%C3%ADa+Como+en+Casa+Villa+Constituci%C3%B3n"
+  },
+  "sitio": "https://comoencasa.example"
+}
