@@ -1,0 +1,67 @@
+import { useGSAP } from '@gsap/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import type { RefObject } from 'react'
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+const REVEAL = '[data-reveal], [data-reveal-item]'
+
+/**
+ * Scroll suave (Lenis sincronizado con ScrollTrigger) y animaciones de entrada.
+ * Todo vive dentro de gsap.matchMedia: si la persona activa "reducir movimiento"
+ * (aunque sea con la página abierta) se revierte todo y se apaga Lenis.
+ */
+export function useMotion(scope: RefObject<HTMLElement | null>) {
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add({ movimiento: '(prefers-reduced-motion: no-preference)', grande: '(min-width: 768px)' }, (ctx) => {
+        const { movimiento, grande } = ctx.conditions as { movimiento: boolean; grande: boolean }
+        if (!movimiento) return
+
+        const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -72 } })
+        lenis.on('scroll', ScrollTrigger.update)
+        const tick = (t: number) => lenis.raf(t * 1000)
+        gsap.ticker.add(tick)
+        gsap.ticker.lagSmoothing(0)
+
+        // Inicio: la foto se asienta y el texto entra en orden (el título lo anima SplitText).
+        gsap.from('[data-hero-foto] img', { scale: 1.06, duration: 1.1, ease: 'power3.out' })
+        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.35, duration: 0.6, ease: 'power3.out' })
+
+        // Leve parallax de la foto del inicio, solo en pantallas grandes.
+        if (grande)
+          gsap.to('[data-hero-foto] img', {
+            yPercent: 8,
+            ease: 'none',
+            scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
+          })
+
+        // Entradas al hacer scroll: solo opacidad + slide corto (sin visibility:hidden, así Tab sigue llegando).
+        const mostrar = (els: Element[]) =>
+          gsap.to(els, { opacity: 1, y: 0, stagger: 0.07, duration: 0.6, ease: 'power3.out', overwrite: true, clearProps: 'transform' })
+        gsap.set(REVEAL, { opacity: 0, y: 24 })
+        ScrollTrigger.batch(REVEAL, { start: 'top 88%', once: true, onEnter: mostrar })
+
+        // Si algo recibe foco antes de entrar en pantalla, se muestra al instante.
+        const alFoco = (e: FocusEvent) => {
+          const el = (e.target as Element).closest?.(REVEAL)
+          if (el) gsap.set(el, { opacity: 1, y: 0 })
+        }
+        document.addEventListener('focusin', alFoco)
+
+        document.fonts?.ready.then(() => ScrollTrigger.refresh())
+
+        return () => {
+          document.removeEventListener('focusin', alFoco)
+          gsap.ticker.remove(tick)
+          lenis.destroy()
+        }
+      })
+    },
+    { scope },
+  )
+}

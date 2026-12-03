@@ -1,0 +1,54 @@
+[
+  {
+    "id": "minutas",
+    "nombre": "Minutas",
+    "platos": [
+      { "id": "milanesas", "nombre": "Milanesas de pollo, merluza o carne", "precio": 30000, "unidad": "kg", "foto": "/fotos/milanesas" },
+      { "id": "alitas", "nombre": "Alitas fritas", "precio": 18000, "unidad": "kg", "foto": "/fotos/alitas" },
+      { "id": "torrejas", "nombre": "Torrejas de distintos sabores", "precio": 18000, "unidad": "kg", "foto": "/fotos/torrejas" },
+      { "id": "tortillas", "nombre": "Tortillas de verdura", "precio": 18000, "unidad": "kg", "foto": "/fotos/tortillas-calabaza" }
+    ]
+  },
+  {
+    "id": "pastas",
+    "nombre": "Pastas",
+    "platos": [
+      { "id": "fideos-estofado", "nombre": "Fideos con salsa y estofado de pollo", "precio": 15000, "unidad": "kg", "foto": "/fotos/fideos-estofado" }
+    ]
+  },
+  {
+    "id": "carnes",
+    "nombre": "Carnes",
+    "platos": [
+      { "id": "carne-al-horno", "nombre": "Carne de vaca al horno", "precio": 45000, "unidad": "kg", "foto": "/fotos/carne-al-horno" },
+      { "id": "patamuslos", "nombre": "Patamuslo al horno", "precio": 4500, "unidad": "unidad", "foto": "/fotos/patamuslos" },
+      { "id": "papas-rellenas", "nombre": "Papas rellenas con espinaca y cerdo", "precio": 15000, "unidad": "kg", "foto": "/fotos/papas-rellenas" },
+      { "id": "pastel-de-papa", "nombre": "Pastel de papa con queso derretido", "precio": 18000, "unidad": "kg", "foto": "/fotos/pastel-de-papa" }
+    ]
+  },
+  {
+    "id": "guarniciones",
+    "nombre": "Guarniciones",
+    "platos": [
+      { "id": "calabaza-rellena", "nombre": "Calabaza rellena", "precio": 18000, "unidad": "kg", "foto": "/fotos/tortillas-calabaza" },
+      { "id": "papas-fritas", "nombre": "Papas fritas", "precio": null, "unidad": "kg" },
+      { "id": "pure", "nombre": "Puré de papas", "precio": null, "unidad": "kg" },
+      { "id": "ensalada", "nombre": "Ensalada mixta", "precio": null, "unidad": "unidad" }
+    ]
+  },
+  {
+    "id": "empanadas",
+    "nombre": "Empanadas",
+    "platos": [
+      { "id": "empanada", "nombre": "Empanada casera", "descripcion": "Preguntá los gustos del día.", "precio": 2000, "unidad": "unidad", "foto": "/fotos/empanadas" }
+    ]
+  },
+  {
+    "id": "postres",
+    "nombre": "Postres",
+    "platos": [
+      { "id": "flan", "nombre": "Flan casero con dulce de leche", "precio": null, "unidad": "unidad" },
+      { "id": "budin-de-pan", "nombre": "Budín de pan", "precio": null, "unidad": "unidad" }
+    ]
+  }
+]
