@@ -5,13 +5,11 @@
     "bajada": "Encargá con tiempo y llegá a la mesa sin cocinar. Preparamos todo como para la familia.",
     "inicio": "2026-11-25",
     "fin": "2026-12-28",
-    "limites": [
-      "Navidad: hasta el 20 de diciembre",
-      "Año Nuevo: hasta el 28 de diciembre"
-    ],
+    "limites": [],
     "items": [
       "Vitel toné",
-      "Matambre arrollado",
+      "Matambre de carne",
+      "Matambre de cerdo",
       "Lechón",
       "Ensaladas",
       "Postres"

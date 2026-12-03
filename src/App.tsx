@@ -22,7 +22,7 @@ export default function App() {
         Saltar al contenido
       </a>
       <Header />
-      <main id="main" className="pb-24">
+      <main id="main">
         <Hero />
         <MenuDelDia />
         <Carta />
