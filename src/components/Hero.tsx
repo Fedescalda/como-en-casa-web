@@ -11,7 +11,7 @@ export function Hero() {
     <section id="inicio" className="bg-chocolate antialiased text-crema">
       {promo && (
         <a href="#promos" className="block bg-mostaza px-4 py-2.5 text-center text-sm font-semibold text-espresso">
-          Ya tomamos encargos de {promo.titulo}. Mirá qué preparamos
+          Ya tomamos encargos de {promo.titulo}. <span className="underline underline-offset-2">Mirá qué preparamos →</span>
         </a>
       )}
       <div className="mx-auto grid max-w-5xl gap-8 pb-14 md:grid-cols-2 md:items-center md:gap-10 md:px-6 md:py-16">

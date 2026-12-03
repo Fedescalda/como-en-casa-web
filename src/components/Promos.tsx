@@ -11,7 +11,7 @@ export function Promos() {
       <div className="grid gap-6">
         {activas.map((p) => (
           <article key={p.id} data-reveal className="grid overflow-hidden rounded-3xl bg-papel md:grid-cols-2">
-            <Foto src={p.foto} alt={`${p.items[1]} casero`} className="aspect-[4/3] size-full md:aspect-auto" />
+            <Foto src={p.foto} alt={p.titulo} className="aspect-[4/3] size-full md:aspect-auto" />
             <div className="p-6 sm:p-8">
               <h3 className="text-3xl font-bold tracking-tight">{p.titulo}</h3>
               <p className="mt-2 text-lg opacity-80">{p.bajada}</p>
@@ -20,10 +20,12 @@ export function Promos() {
                   <li key={i} className="rounded-full bg-chocolate/10 px-3 py-1 font-medium">{i}</li>
                 ))}
               </ul>
-              <div className="mt-6 rounded-2xl bg-mostaza/30 p-4">
-                <p className="font-semibold">Pedidos hasta:</p>
-                <ul className="mt-1">{p.limites.map((l) => <li key={l}>{l}</li>)}</ul>
-              </div>
+              {p.limites.length > 0 && (
+                <div className="mt-6 rounded-2xl bg-mostaza/30 p-4">
+                  <p className="font-semibold">Pedidos hasta:</p>
+                  <ul className="mt-1">{p.limites.map((l) => <li key={l}>{l}</li>)}</ul>
+                </div>
+              )}
               <a href={waLink(NEGOCIO.whatsapp, p.mensaje)} target="_blank" rel="noopener" className={`${estilos.oscuro} mt-6 w-full sm:w-auto`}>
                 <IconoWhatsApp /> Encargá por WhatsApp
               </a>

@@ -27,7 +27,7 @@ export function Header() {
     <header className="sticky top-0 z-30 bg-chocolate/95 text-crema antialiased backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
         <a href="#inicio" className="shrink-0">
-          <img src="/logo.webp" alt="Como en Casa, comida tradicional" width="460" height="420" className="h-14 w-auto" />
+          <img src="/logo.webp" alt="Como en Casa, comida tradicional" width="179" height="168" className="h-14 w-auto" />
         </a>
         <EstadoAbierto />
         <nav aria-label="Secciones" className="ml-auto hidden lg:block">

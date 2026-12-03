@@ -61,6 +61,8 @@ Ejemplo para sumar el Día del Padre (copialo dentro de los corchetes `[ ]`, sep
 }
 ```
 
+`limites` son las fechas límite para encargar. Si todavía no están definidas, dejalo vacío (`"limites": []`) y el recuadro no aparece.
+
 Para sacar una promo antes de tiempo, cambiá su `fin` a una fecha pasada o borrala.
 
 ## 4. Horarios, WhatsApp, dirección y descuento

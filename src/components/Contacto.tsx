@@ -16,7 +16,7 @@ const diasDescuento = NEGOCIO.descuentoEfectivo.dias.map((d) => NOMBRE[d as Dia]
 export function Contacto() {
   const { dia: hoy, fecha } = useAhora()
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-chocolate antialiased px-4 py-16 text-crema sm:px-6 md:py-24">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-chocolate antialiased px-4 pt-16 pb-32 text-crema sm:px-6 md:pt-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
         <div>
           <h2 id="contacto-titulo" className="text-3xl font-bold tracking-tight md:text-5xl">Vení o pedí</h2>
