@@ -71,7 +71,7 @@ Archivo: `src/data/negocio.json`.
 - **whatsapp**: número completo con 549 adelante y sin espacios (`5493400446440`). **telefonoVisible** es cómo se muestra.
 - **descuentoEfectivo**: el porcentaje y los días. El carrito lo descuenta solo esos días si eligen efectivo.
 - **viandas.facturacion**: `true` si facturan, `false` si no, `null` muestra “Consultanos cómo facturamos”.
-- **sitio**: cuando tengas dominio (por ejemplo `https://comoencasavc.com.ar`), escribilo acá. Se usa para Google y para la vista previa cuando se comparte el link.
+- **sitio**: el dominio de la web (`https://www.rotiseriacomoencasa.com.ar`). De acá salen el canonical, la vista previa al compartir el link, los datos para Google, `robots.txt` y `sitemap.xml`. Si cambia el dominio, se cambia solo acá.
 
 ## 5. Reseñas de Google
 

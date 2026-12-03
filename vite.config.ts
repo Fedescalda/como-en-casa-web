@@ -32,6 +32,16 @@ function seoLocal(): Plugin {
   }
   return {
     name: 'seo-local',
+    // robots.txt y sitemap.xml salen del mismo `sitio` de negocio.json
+    generateBundle() {
+      if (!negocio.sitio) return
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${negocio.sitio}/sitemap.xml\n` })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${negocio.sitio}/</loc></url>\n</urlset>\n`,
+      })
+    },
     transformIndexHtml: (html) =>
       html
         // sin dominio todavía: no publicar un canonical falso
