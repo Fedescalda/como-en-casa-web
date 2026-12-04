@@ -4,15 +4,17 @@
     "titulo": "Navidad y Fin de Año",
     "bajada": "Encargá con tiempo y llegá a la mesa sin cocinar. Preparamos todo como para la familia.",
     "inicio": "2026-11-25",
-    "fin": "2026-12-28",
+    "fin": "2026-12-29",
     "limites": [],
     "items": [
+      "Arrollado de pollo",
+      "Arrollado de carne",
+      "Ensaladas rusas",
+      "Ensaladas de ave",
+      "Pollo relleno",
       "Vitel toné",
-      "Matambre de carne",
-      "Matambre de cerdo",
-      "Lechón",
-      "Ensaladas",
-      "Postres"
+      "Torre de panqueques",
+      "Arrollado de puré"
     ],
     "foto": "/fotos/matambre-cerdo",
     "mensaje": "Hola! Quiero encargar para las fiestas:"
