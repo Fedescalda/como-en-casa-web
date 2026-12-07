@@ -1,9 +1,9 @@
 import { estilos } from '../estilos'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useCart } from '../cart-context'
-import { NEGOCIO } from '../data'
+import { DESCUENTO, NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { waLink, type Dia } from '../lib/logic'
+import { diasTexto, waLink } from '../lib/logic'
 import { IconoWhatsApp } from './ui'
 
 /** Botón flotante de WhatsApp + barra del pedido + hoja con el carrito. */
@@ -16,8 +16,8 @@ export function Pedido() {
   const [entrega, setEntrega] = useState<'delivery' | 'retiro'>('delivery')
   const [pago, setPago] = useState<'efectivo' | 'transferencia'>('efectivo')
 
-  const diaConDescuento = NEGOCIO.descuentoEfectivo.dias.includes(dia as Dia)
-  const pct = diaConDescuento && pago === 'efectivo' ? NEGOCIO.descuentoEfectivo.porcentaje : 0
+  // El descuento es pagando en efectivo en el local: solo si retira.
+  const pct = DESCUENTO.dias.includes(dia) && pago === 'efectivo' && entrega === 'retiro' ? DESCUENTO.porcentaje : 0
 
   // El botón flotante se esconde mientras se ve el de WhatsApp del inicio, así no se superponen.
   const [ctaVisible, setCtaVisible] = useState(true)
@@ -147,9 +147,9 @@ export function Pedido() {
 
             <p className="mt-5 rounded-lg bg-papel p-4 text-sm">
               Como vendemos por peso, por WhatsApp vemos cuánto querés y te pasamos el precio final.{' '}
-              {diaConDescuento
-                ? pago === 'efectivo' ? 'Hoy pagando en efectivo tenés el descuento.' : `Si pagás en efectivo hoy tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`
-                : `De miércoles a sábado pagando en efectivo tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`}
+              {DESCUENTO.dias.length > 0 && (pct
+                ? `Hoy, retirando y pagando en efectivo, tenés ${pct}% de descuento.`
+                : `Retirando en el local y pagando en efectivo, ${diasTexto(DESCUENTO.dias)}, tenés ${DESCUENTO.porcentaje}% de descuento.`)}
             </p>
 
             <button type="submit" className={`${estilos.primario} mt-5 w-full`}>

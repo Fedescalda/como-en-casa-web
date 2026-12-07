@@ -3,6 +3,17 @@
 export type Dia = 'domingo' | 'lunes' | 'martes' | 'miercoles' | 'jueves' | 'viernes' | 'sabado'
 export const DIAS: Dia[] = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado']
 export type Horarios = Record<Dia, [string, string][]>
+export const NOMBRE_DIA: Record<Dia, string> = {
+  lunes: 'Lunes', martes: 'Martes', miercoles: 'Miércoles', jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo',
+}
+
+/** ["miercoles", ..., "sabado"] → "de miércoles a sábado"; si no son seguidos, "los lunes y jueves". */
+export function diasTexto(dias: Dia[]) {
+  const n = dias.map((d) => NOMBRE_DIA[d].toLowerCase())
+  const i = DIAS.indexOf(dias[0])
+  const seguidos = dias.length > 2 && dias.every((d, k) => DIAS[i + k] === d)
+  return seguidos ? `de ${n[0]} a ${n.at(-1)}` : `los ${n.slice(0, -1).join(', ')}${n.length > 1 ? ' y ' : ''}${n.at(-1)}`
+}
 
 export type Ahora = { dia: Dia; minutos: number; fecha: string }
 
@@ -30,7 +41,9 @@ export function promosActivas<T extends { inicio: string; fin: string }>(promos:
   return promos.filter((p) => p.inicio <= fecha && fecha <= p.fin)
 }
 
-export type Unidad = 'kg' | 'unidad'
+export type Unidad = 'kg' | 'unidad' | 'porcion' | 'docena'
+
+const POR: Record<Unidad, string> = { kg: 'el kg', unidad: 'c/u', porcion: 'la porción', docena: 'la docena' }
 
 export const pesos = (n: number) =>
   new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n)
@@ -39,4 +52,4 @@ export const waLink = (numero: string, texto: string) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`
 
 export const precioTexto = (p: { precio: number | null; unidad: Unidad }) =>
-  p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${p.unidad === 'kg' ? 'el kg' : 'c/u'}`
+  p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${POR[p.unidad]}`
