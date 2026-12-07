@@ -21,11 +21,11 @@ export function Cocina() {
           <h2 id="cocina-titulo" className="mt-2 font-serif text-[clamp(3rem,9vw,5.5rem)] leading-none tracking-[-0.05em]">Clásicos de la casa.</h2>
         </div>
         <div className="mt-8 md:grid md:grid-cols-[1.4fr_1fr] md:gap-16">
-          <div aria-hidden="true" className="sticky top-28 hidden self-start group-data-galeria/cocina:md:block">
+          <div className="sticky top-28 hidden self-start group-data-galeria/cocina:md:block">
             <div className="relative aspect-[1.55/1] overflow-hidden rounded-t-[4rem] rounded-b-2xl bg-crema">
               {CLASICOS.map((c, i) => (
                 <div key={c.foto} data-toma className={`absolute inset-0 transition-[opacity,scale] duration-500 ${i ? 'scale-104 opacity-0' : ''}`}>
-                  <Foto src={c.foto} alt="" sizes="60vw" className="size-full" />
+                  <Foto src={c.foto} alt={c.alt} sizes="60vw" className="size-full" />
                 </div>
               ))}
             </div>

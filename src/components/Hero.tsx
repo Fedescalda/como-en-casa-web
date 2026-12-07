@@ -14,13 +14,17 @@ function VideoHorno() {
   const ref = useRef<HTMLVideoElement>(null)
   const [estado, setEstado] = useState<'pausa' | 'play' | 'error'>('pausa')
   const [visto, setVisto] = useState(false)
+  const pausadoAMano = useRef(false)
+  // Se reproduce solo mientras está a la vista (así no se descarga si nadie lo ve) y nunca con movimiento reducido.
   useEffect(() => {
     const quieto = matchMedia('(prefers-reduced-motion: reduce)')
     const v = ref.current!
-    if (!quieto.matches) v.play().catch(() => {})
-    const alCambiar = () => quieto.matches && v.pause()
-    quieto.addEventListener('change', alCambiar)
-    return () => quieto.removeEventListener('change', alCambiar)
+    let visible = false
+    const actualizar = () => (visible && !quieto.matches && !pausadoAMano.current ? v.play().catch(() => {}) : v.pause())
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; actualizar() })
+    io.observe(v)
+    quieto.addEventListener('change', actualizar)
+    return () => { io.disconnect(); quieto.removeEventListener('change', actualizar) }
   }, [])
   if (estado === 'error') return null
   return (
@@ -42,7 +46,12 @@ function VideoHorno() {
       <button
         type="button"
         aria-controls="video-horno"
-        onClick={() => (ref.current!.paused ? ref.current!.play().catch(() => {}) : ref.current!.pause())}
+        onClick={() => {
+          const v = ref.current!
+          pausadoAMano.current = !v.paused
+          if (v.paused) v.play().catch(() => {})
+          else v.pause()
+        }}
         className="absolute right-3 bottom-3 min-h-11 rounded-full border border-crema/60 bg-espresso/90 px-4 text-sm font-semibold"
       >
         {estado === 'play' ? 'Pausar video' : 'Ver video'}
@@ -69,8 +78,8 @@ export function Hero() {
           <p data-hero-item className="mt-5 max-w-md text-lg text-crema/85">
             Empanadas doradas, pollo al horno y platos de los que dan ganas de repetir. Hace más de {NEGOCIO.anios} años que cocinamos en familia.
           </p>
-          <div data-hero-item data-hero-ctas className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={waLink(NEGOCIO.whatsapp, 'Hola! Quiero hacer un pedido.')} target="_blank" rel="noopener" className={estilos.primario}>
+          <div data-hero-item className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={waLink(NEGOCIO.whatsapp, 'Hola! Quiero hacer un pedido.')} target="_blank" rel="noopener" data-hero-ctas className={estilos.primario}>
               <IconoWhatsApp /> Pedí por WhatsApp
             </a>
             <a href="#viandas" className={`${estilos.secundario} hover:bg-crema/10`}>Viandas para empresas</a>
