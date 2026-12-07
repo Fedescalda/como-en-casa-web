@@ -65,20 +65,9 @@ export function Contacto() {
         />
       </div>
       <p className="mx-auto mt-16 max-w-5xl text-sm text-crema/60">
-        © {fecha.slice(0, 4)} {NEGOCIO.nombre}. Comida casera en {NEGOCIO.ciudad}.
+        © {fecha.slice(0, 4)} {NEGOCIO.nombre}. Comida casera en {NEGOCIO.ciudad}.{' '}
+        {CREDITOS_FOTOS.length > 0 && <a href="/creditos.html" className="underline underline-offset-2">Créditos de fotos</a>}
       </p>
-      {CREDITOS_FOTOS.length > 0 && (
-        <details className="mx-auto mt-3 max-w-5xl text-sm text-crema/60">
-          <summary className="cursor-pointer underline underline-offset-4">Algunas fotos de la carta son ilustrativas: ver créditos</summary>
-          <ul className="mt-2 space-y-1">
-            {CREDITOS_FOTOS.map((c) => (
-              <li key={c.plato}>
-                {c.plato}: <a href={c.url} target="_blank" rel="noopener" className="underline underline-offset-2">{c.autor}</a>, {c.licencia}, vía Wikimedia Commons.
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
     </section>
   )
 }
