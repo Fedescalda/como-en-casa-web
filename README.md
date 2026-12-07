@@ -89,8 +89,6 @@ Archivo: `src/data/opiniones.json`. Está vacío a propósito (mejor nada que re
 
 Van en `public/fotos/`, cada una en dos tamaños webp: `nombre-480.webp` y `nombre-800.webp`. Para convertir una foto del celular: abrí https://squoosh.app, elegí formato **WebP**, calidad ~75, y exportala una vez con 480 px de ancho y otra con 800 px. Subí las dos a `public/fotos/` y usá `"/fotos/nombre"` en el JSON.
 
-**Video del inicio:** si querés que en la portada se vea el video de las empanadas en el horno, guardalo como `src/assets/empanadas-horno.mp4` (formato MP4, sin sonido, idealmente menos de 3 MB). Se reproduce solo, en silencio y en bucle, con un botón para pausarlo. Si el archivo no está, se muestra la foto.
-
 Las fotos actuales salen de los flyers y de Instagram de la rotisería.
 
 ## 7. Publicar

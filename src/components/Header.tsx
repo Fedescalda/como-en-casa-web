@@ -5,8 +5,8 @@ import { estaAbierto } from '../lib/logic'
 
 const LINKS = [
   ['#menu-del-dia', 'Menú del día'],
+  ['#viandas', 'Viandas para empresas'],
   ['#carta', 'Carta'],
-  ['#viandas', 'Viandas'],
   ['#promos', 'Encargos'],
   ['#contacto', 'Contacto'],
 ]
