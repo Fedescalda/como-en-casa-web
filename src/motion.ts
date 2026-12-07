@@ -29,8 +29,39 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
         gsap.ticker.lagSmoothing(0)
 
         // Inicio: la foto se asienta y el texto entra en orden .
-        gsap.from('[data-hero-foto] img', { scale: 1.06, duration: 1.1, ease: 'power3.out' })
-        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.35, duration: 0.6, ease: 'power3.out' })
+        gsap.from('[data-palabra]', { yPercent: 110, stagger: 0.09, duration: 1, ease: 'power4.out', delay: 0.1 })
+        gsap.from('[data-hero-foto]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'power4.inOut', clearProps: 'clipPath' })
+        gsap.from('[data-hero-foto] img', { scale: 1.2, duration: 1.6, ease: 'power3.out' })
+        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.45, duration: 0.6, ease: 'power3.out' })
+
+        // Títulos de sección: suben desde su máscara; la línea de abajo se dibuja de izquierda a derecha.
+        gsap.set('[data-titulo]', { yPercent: 105 })
+        ScrollTrigger.batch('[data-titulo]', {
+          start: 'top 92%', once: true,
+          onEnter: (els) => gsap.to(els, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.1 }),
+        })
+        gsap.set('[data-linea]', { scaleX: 0 })
+        ScrollTrigger.batch('[data-linea]', {
+          start: 'top 95%', once: true,
+          onEnter: (els) => gsap.to(els, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', delay: 0.15 }),
+        })
+
+        // Fotos grandes: se descubren de abajo hacia arriba mientras la imagen se asienta.
+        gsap.utils.toArray<HTMLElement>('[data-revela-foto]').forEach((caja) => {
+          gsap.timeline({ scrollTrigger: { trigger: caja, start: 'top 85%', once: true } })
+            .from(caja, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'power4.inOut', clearProps: 'clipPath' })
+            .from(caja.querySelector('img'), { scale: 1.18, duration: 1.4, ease: 'power3.out' }, 0)
+        })
+
+        // Cinta de platos: se desliza sola y acelera un poco con el scroll.
+        const cinta = gsap.to('[data-cinta]', { xPercent: -50, duration: 45, ease: 'none', repeat: -1 })
+        ScrollTrigger.create({
+          trigger: '[data-cinta]',
+          onUpdate: (st) => {
+            gsap.to(cinta, { timeScale: 1 + Math.min(Math.abs(st.getVelocity()) / 300, 4), duration: 0.2, overwrite: true })
+            gsap.to(cinta, { timeScale: 1, duration: 1, delay: 0.2 })
+          },
+        })
 
         // Leve parallax de la foto del inicio, solo en pantallas grandes.
         if (grande)

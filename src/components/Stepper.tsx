@@ -15,7 +15,7 @@ export function Stepper({ plato, oscuro = false }: { plato: Plato; oscuro?: bool
       <a
         href={waLink(NEGOCIO.whatsapp, `Hola! ¿Qué precio tiene ${plato.nombre}?`)}
         target="_blank" rel="noopener"
-        className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${borde}`}
+        className={`inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold ${borde}`}
       >
         Consultá el precio
       </a>
@@ -27,14 +27,14 @@ export function Stepper({ plato, oscuro = false }: { plato: Plato; oscuro?: bool
         type="button"
         autoFocus={mover}
         onClick={() => { setMover(true); cambiar(plato, 1) }}
-        className={`min-h-11 rounded-full px-5 text-sm font-semibold transition-[transform,background-color] duration-150 active:scale-[0.96] ${oscuro ? 'bg-tiza text-pizarra hover:bg-mostaza' : 'bg-espresso text-crema hover:bg-chocolate'}`}
+        className={`min-h-11 rounded-lg px-5 text-sm font-semibold transition-[transform,background-color] duration-150 active:scale-[0.96] ${oscuro ? 'bg-tiza text-pizarra hover:bg-mostaza' : 'bg-espresso text-crema hover:bg-chocolate'}`}
       >
         Agregar <span className="sr-only">{plato.nombre}</span>
       </button>
     )
 
   return (
-    <div className={`inline-flex items-center rounded-full border ${borde}`}>
+    <div className={`inline-flex items-center rounded-lg border ${borde}`}>
       <button type="button" onClick={() => { setMover(true); cambiar(plato, -1) }} className="size-11 text-xl transition-transform duration-150 active:scale-[0.96]" aria-label={`Sacar ${plato.nombre}`}>−</button>
       <span className="min-w-14 text-center text-sm font-semibold" aria-live="polite">
         {cantidadTexto(cantidad, plato.unidad)}

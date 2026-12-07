@@ -1,4 +1,4 @@
-const btn = 'inline-flex whitespace-nowrap min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-[transform,background-color] duration-150 active:scale-[0.96]'
+const btn = 'inline-flex whitespace-nowrap min-h-12 items-center justify-center gap-2 rounded-lg px-6 font-semibold transition-[transform,background-color] duration-150 active:scale-[0.96]'
 export const estilos = {
   primario: `${btn} bg-caramelo text-espresso hover:bg-mostaza`,
   secundario: `${btn} border-2 border-current hover:bg-espresso/5`,

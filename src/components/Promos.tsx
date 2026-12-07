@@ -7,21 +7,31 @@ import { Foto, IconoWhatsApp, Seccion } from './ui'
 export function Promos() {
   const activas = promosActivas(PROMOS, useAhora().fecha)
   return (
-    <Seccion id="promos" titulo="Encargos y fechas especiales" bajada="Encargá con anticipación y despreocupate de cocinar.">
+    <Seccion id="promos" ante="Encargos" titulo="Fechas especiales." bajada="Encargá con anticipación y despreocupate de cocinar.">
       <div className="grid gap-6">
         {activas.map((p) => (
-          <article key={p.id} data-reveal className="grid overflow-hidden rounded-3xl bg-papel md:grid-cols-2">
-            <Foto src={p.foto} alt={p.titulo} className="aspect-[4/3] size-full md:aspect-auto" />
+          <article key={p.id} data-reveal className="grid overflow-hidden rounded-xl bg-papel md:grid-cols-2">
+            <div data-revela-foto className="overflow-hidden"><Foto src={p.foto} alt={p.titulo} className="aspect-[4/3] size-full md:aspect-auto" /></div>
             <div className="p-6 sm:p-8">
-              <h3 className="text-3xl font-bold tracking-tight">{p.titulo}</h3>
+              <h3 className="font-serif text-4xl tracking-[-0.03em]">{p.titulo}</h3>
               <p className="mt-2 text-lg opacity-80">{p.bajada}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {p.items.map((i) => (
-                  <li key={i} className="rounded-full bg-chocolate/10 px-3 py-1 font-medium">{i}</li>
-                ))}
+              <ul className="mt-5">
+                {p.items.map((i) => {
+                  // "Vitel toné · $40.000/kg" se muestra como menú: nombre, puntos guía y precio.
+                  const [nombre, precio] = i.split(' · ')
+                  return (
+                    <li key={i} className="flex items-baseline gap-2 border-t border-marco/20 py-2.5">
+                      <span className="font-medium">{nombre}</span>
+                      {precio && <>
+                        <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.25em] border-b border-dotted border-marco/50" />
+                        <span className="font-semibold whitespace-nowrap text-chocolate tabular-nums">{precio}</span>
+                      </>}
+                    </li>
+                  )
+                })}
               </ul>
               {p.limites.length > 0 && (
-                <div className="mt-6 rounded-2xl bg-mostaza/30 p-4">
+                <div className="mt-6 rounded-lg bg-mostaza/30 p-4">
                   <p className="font-semibold">Pedidos hasta:</p>
                   <ul className="mt-1">{p.limites.map((l) => <li key={l}>{l}</li>)}</ul>
                 </div>
@@ -33,8 +43,8 @@ export function Promos() {
           </article>
         ))}
 
-        <article data-reveal className="rounded-3xl border-2 border-dashed border-chocolate/30 p-6 sm:p-8">
-          <h3 className="text-2xl font-bold">¿Cumpleaños, Día del Padre, un evento?</h3>
+        <article data-reveal className="rounded-xl border-2 border-dashed border-chocolate/30 p-6 sm:p-8">
+          <h3 className="font-serif text-3xl tracking-[-0.03em]">¿Cumpleaños, Día del Padre, un evento?</h3>
           <p className="mt-2 max-w-prose opacity-80">
             Contanos cuántos son y qué festejan. Armamos bandejas, fuentes al horno y empanadas por docena.
           </p>

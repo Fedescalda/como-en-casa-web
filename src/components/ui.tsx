@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { estilos } from '../estilos'
 
 /** Foto con versiones de 480 y 800 px en webp (ver public/fotos). */
 export function Foto({ src, alt, className = '', sizes = '(min-width: 768px) 50vw, 100vw', prioridad = false }: {
@@ -18,14 +19,32 @@ export function Foto({ src, alt, className = '', sizes = '(min-width: 768px) 50v
   )
 }
 
-export function Seccion({ id, titulo, bajada, children, className = '' }: {
-  id: string; titulo: string; bajada?: ReactNode; children: ReactNode; className?: string
+/**
+ * Encabezado editorial común a todas las secciones: antetítulo, título serif y línea fina.
+ * motion.ts anima el título (data-titulo) y dibuja la línea (data-linea).
+ */
+export function Encabezado({ id, ante, titulo, bajada, oscuro = false }: {
+  id: string; ante: string; titulo: string; bajada?: ReactNode; oscuro?: boolean
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className={`px-4 py-16 sm:px-6 md:py-24 ${className}`}>
+    <header className="relative pb-6 md:pb-8">
+      <p className={`${estilos.antetitulo} ${oscuro ? 'text-mostaza' : 'text-marco'}`}>{ante}</p>
+      <h2 id={id} className="mt-2 overflow-hidden pb-[0.08em] font-serif text-[clamp(2.75rem,8vw,5.25rem)] leading-[0.95] tracking-[-0.045em] text-balance">
+        <span data-titulo className="block">{titulo}</span>
+      </h2>
+      {bajada && <p className={`mt-4 max-w-prose text-lg text-pretty ${oscuro ? 'text-crema/80' : 'opacity-80'}`}>{bajada}</p>}
+      <span data-linea aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-px origin-left ${oscuro ? 'bg-crema/25' : 'bg-marco/35'}`} />
+    </header>
+  )
+}
+
+export function Seccion({ id, ante, titulo, bajada, children, className = '' }: {
+  id: string; ante: string; titulo: string; bajada?: ReactNode; children: ReactNode; className?: string
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-titulo`} className={`px-4 py-16 sm:px-6 md:py-28 ${className}`}>
       <div className="mx-auto max-w-5xl">
-        <h2 id={`${id}-titulo`} className="text-3xl font-bold tracking-tight text-balance md:text-5xl">{titulo}</h2>
-        {bajada && <p className="mt-3 max-w-prose text-lg text-pretty opacity-80">{bajada}</p>}
+        <Encabezado id={`${id}-titulo`} ante={ante} titulo={titulo} bajada={bajada} />
         <div className="mt-8 md:mt-12">{children}</div>
       </div>
     </section>

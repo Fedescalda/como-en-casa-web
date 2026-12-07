@@ -30,7 +30,7 @@ Archivo: `src/data/menu-del-dia.json`
 
 ## 2. Actualizar precios y la carta
 
-Archivo: `src/data/carta.json`. Está ordenado por categoría (minutas, pastas, carnes, guarniciones, empanadas, postres). Cada plato:
+Archivo: `src/data/carta.json`. Está ordenado por categoría (minutas, pastas, carnes, guarniciones, empanadas). Para sumar una categoría, copiá un bloque entero. Cada plato:
 
 ```json
 { "id": "alitas", "nombre": "Alitas fritas", "precio": 18000, "unidad": "kg", "foto": "/fotos/alitas" }

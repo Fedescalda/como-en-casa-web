@@ -1,5 +1,5 @@
 import { estilos } from '../estilos'
-import { Foto } from './ui'
+import { Encabezado, Foto } from './ui'
 
 const CLASICOS = [
   { foto: '/fotos/patamuslos', alt: 'Patamuslos dorados al horno', ante: 'Del horno', titulo: 'Pollo al horno.', texto: 'Patamuslo bien dorado. De esos platos que resuelven el almuerzo sin pensarlo demasiado.' },
@@ -16,10 +16,7 @@ export function Cocina() {
   return (
     <section id="cocina" aria-labelledby="cocina-titulo" className="group/cocina bg-papel px-4 py-16 sm:px-6 md:py-24">
       <div className="mx-auto max-w-5xl">
-        <div className="border-b border-marco/40 pb-6 md:pb-10">
-          <p className={`${estilos.antetitulo} text-marco`}>La cocina de Como en Casa</p>
-          <h2 id="cocina-titulo" className="mt-2 font-serif text-[clamp(3rem,9vw,5.5rem)] leading-none tracking-[-0.05em]">Clásicos de la casa.</h2>
-        </div>
+        <Encabezado id="cocina-titulo" ante="La cocina de Como en Casa" titulo="Clásicos de la casa." />
         <div className="mt-8 md:grid md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div className="sticky top-28 hidden self-start group-data-galeria/cocina:md:block">
             <div className="relative aspect-[1.55/1] overflow-hidden rounded-t-[4rem] rounded-b-2xl bg-crema">
