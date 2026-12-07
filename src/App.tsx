@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { CartProvider } from './cart'
 import { Carta } from './components/Carta'
+import { Cocina } from './components/Cocina'
 import { Contacto } from './components/Contacto'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -24,6 +25,7 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Cocina />
         <MenuDelDia />
         <Carta />
         <Viandas />
