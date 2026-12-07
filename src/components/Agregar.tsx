@@ -15,7 +15,9 @@ export function Agregar({ plato, oscuro = false }: { plato: Plato; oscuro?: bool
       onClick={() => alternar(plato)}
       className={`min-h-11 rounded-lg px-5 text-sm font-semibold transition-[transform,background-color] duration-150 active:scale-[0.96] ${color}`}
     >
-      {agregado ? '✓ Agregado' : 'Agregar'} <span className="sr-only">{plato.nombre}</span>
+      {/* El nombre accesible no cambia: aria-pressed dice si está agregado. */}
+      <span aria-hidden="true">{agregado ? '✓ Agregado' : 'Agregar'}</span>
+      <span className="sr-only">Agregar {plato.nombre}</span>
     </button>
   )
 }

@@ -10,6 +10,8 @@ import { IconoWhatsApp } from './ui'
 export function Pedido() {
   const { items, alternar, abierto, setAbierto, vaciar } = useCart()
   const dialog = useRef<HTMLDialogElement>(null)
+  // Al quitar un plato su botón desaparece: el foco vuelve a la cruz de cerrar.
+  const cerrar = useRef<HTMLButtonElement>(null)
   const { dia } = useAhora()
   const [entrega, setEntrega] = useState<'delivery' | 'retiro'>('delivery')
   const [pago, setPago] = useState<'efectivo' | 'transferencia'>('efectivo')
@@ -57,7 +59,7 @@ export function Pedido() {
         aria-label="Escribinos por WhatsApp"
         aria-hidden={ctaVisible}
         tabIndex={ctaVisible ? -1 : 0}
-        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-papel shadow-capa transition duration-300 hover:scale-105 ${ctaVisible ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-espresso shadow-capa transition duration-300 hover:scale-105 ${ctaVisible ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
       >
         <IconoWhatsApp className="size-7" />
       </a>
@@ -83,7 +85,7 @@ export function Pedido() {
       >
         <div className="sticky top-0 z-10 flex items-center justify-between bg-crema px-5 pt-5 pb-3">
           <h2 id="pedido-titulo" className="text-2xl font-bold">Tu pedido</h2>
-          <button type="button" onClick={() => setAbierto(false)} className="grid size-11 place-items-center rounded-full text-2xl hover:bg-espresso/10" aria-label="Cerrar">×</button>
+          <button ref={cerrar} type="button" onClick={() => setAbierto(false)} className="grid size-11 place-items-center rounded-full text-2xl hover:bg-espresso/10" aria-label="Cerrar">×</button>
         </div>
 
         {items.length === 0 ? (
@@ -97,7 +99,7 @@ export function Pedido() {
               {items.map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-2 border-b border-espresso/10 py-2">
                   <p className="font-semibold">{p.nombre}</p>
-                  <button type="button" onClick={() => alternar(p)} className="min-h-11 shrink-0 px-2 text-sm underline underline-offset-4 opacity-70">
+                  <button type="button" onClick={() => { alternar(p); cerrar.current?.focus() }} className="min-h-11 shrink-0 px-2 text-sm underline underline-offset-4 opacity-70">
                     Quitar <span className="sr-only">{p.nombre}</span>
                   </button>
                 </li>
@@ -153,7 +155,7 @@ export function Pedido() {
             <button type="submit" className={`${estilos.primario} mt-5 w-full`}>
               <IconoWhatsApp /> Enviar consulta por WhatsApp
             </button>
-            <button type="button" onClick={vaciar} className="mt-3 min-h-11 w-full text-sm underline underline-offset-4 opacity-70">Vaciar pedido</button>
+            <button type="button" onClick={() => { vaciar(); cerrar.current?.focus() }} className="mt-3 min-h-11 w-full text-sm underline underline-offset-4 opacity-70">Vaciar pedido</button>
           </form>
         )}
       </dialog>
