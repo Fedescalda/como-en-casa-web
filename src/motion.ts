@@ -35,15 +35,14 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
         gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.45, duration: 0.6, ease: 'power3.out' })
 
         // Títulos de sección: suben desde su máscara; la línea de abajo se dibuja de izquierda a derecha.
-        gsap.set('[data-titulo]', { yPercent: 105 })
+        // El estado inicial se aplica recién al entrar: si algo falla, el título queda visible.
         ScrollTrigger.batch('[data-titulo]', {
           start: 'top 92%', once: true,
-          onEnter: (els) => gsap.to(els, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.1 }),
+          onEnter: (els) => gsap.fromTo(els, { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.1 }),
         })
-        gsap.set('[data-linea]', { scaleX: 0 })
         ScrollTrigger.batch('[data-linea]', {
           start: 'top 95%', once: true,
-          onEnter: (els) => gsap.to(els, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', delay: 0.15 }),
+          onEnter: (els) => gsap.fromTo(els, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', delay: 0.15 }),
         })
 
         // Fotos grandes: se descubren de abajo hacia arriba mientras la imagen se asienta.
@@ -53,15 +52,9 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
             .from(caja.querySelector('img'), { scale: 1.18, duration: 1.4, ease: 'power3.out' }, 0)
         })
 
-        // Cinta de platos: se desliza sola y acelera un poco con el scroll.
-        const cinta = gsap.to('[data-cinta]', { xPercent: -50, duration: 45, ease: 'none', repeat: -1 })
-        ScrollTrigger.create({
-          trigger: '[data-cinta]',
-          onUpdate: (st) => {
-            gsap.to(cinta, { timeScale: 1 + Math.min(Math.abs(st.getVelocity()) / 300, 4), duration: 0.2, overwrite: true })
-            gsap.to(cinta, { timeScale: 1, duration: 1, delay: 0.2 })
-          },
-        })
+        // Cinta de platos: se desliza solo mientras está a la vista.
+        const cinta = gsap.to('[data-cinta]', { xPercent: -50, duration: 45, ease: 'none', repeat: -1, paused: true })
+        ScrollTrigger.create({ trigger: '[data-cinta]', onToggle: (st) => (st.isActive ? cinta.play() : cinta.pause()) })
 
         // Leve parallax de la foto del inicio, solo en pantallas grandes.
         if (grande)
@@ -98,7 +91,7 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
 
         // Si algo recibe foco antes de entrar en pantalla, se muestra al instante.
         const alFoco = (e: FocusEvent) => {
-          const el = (e.target as Element).closest?.(REVEAL)
+          const el = (e.target as Element).closest?.(`${REVEAL}, [data-hero-item]`)
           if (el) gsap.set(el, { opacity: 1, y: 0 })
         }
         document.addEventListener('focusin', alFoco)

@@ -77,13 +77,7 @@ Archivo: `src/data/negocio.json`.
 
 ## 5. Reseñas de Google
 
-Archivo: `src/data/opiniones.json`. Está vacío a propósito (mejor nada que reseñas inventadas). Copiá reseñas reales de Google así:
-
-```json
-[
-  { "nombre": "María G.", "estrellas": 5, "texto": "Las milanesas, impecables. Llegó todo caliente." }
-]
-```
+La franja "¿Ya nos probaste?" lleva a Google para dejar una reseña o ver todas. Los links están en `negocio.json`, en `google`.
 
 ## 6. Fotos
 
