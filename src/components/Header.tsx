@@ -45,7 +45,7 @@ export function Header() {
           target="_blank" rel="noopener"
           className="ml-auto flex min-h-11 items-center gap-2 rounded-lg border border-crema/40 px-4 text-sm font-semibold hover:bg-crema/10 lg:ml-4"
         >
-          <IconoWhatsApp /> Consultar
+          <IconoWhatsApp /> Consultar <span className="sr-only">por WhatsApp</span>
         </a>
       </div>
     </header>
