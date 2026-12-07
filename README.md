@@ -77,13 +77,16 @@ Archivo: `src/data/negocio.json`.
 
 ## 5. Reseñas de Google
 
-Archivo: `src/data/opiniones.json`. Está vacío a propósito (mejor nada que reseñas inventadas). Copiá reseñas reales de Google así:
+La sección "Lo que dicen en Google" muestra **sola** tu puntaje y las reseñas reales que elige Google (hasta 5, sin editar). Las trae la función `api/resenas.ts`, que corre en Vercel. Se actualiza cada hora. Mientras no esté configurada, la sección invita a dejar una reseña.
 
-```json
-[
-  { "nombre": "María G.", "estrellas": 5, "texto": "Las milanesas, impecables. Llegó todo caliente." }
-]
-```
+Para activarla (una sola vez):
+1. Entrá a https://console.cloud.google.com con la cuenta de Google del negocio y creá un proyecto (por ejemplo "Como en Casa web"). Te va a pedir una tarjeta para la cuenta de facturación; Google da un uso gratis por mes que alcanza de sobra para esta web.
+2. En **APIs y servicios → Biblioteca**, buscá **Places API (New)** y tocá **Habilitar**.
+3. En **APIs y servicios → Credenciales → Crear credenciales → Clave de API**. Después, en esa clave, **Restricciones de API → Restringir clave → Places API (New)** y guardá.
+4. Para no tener sorpresas: en **APIs y servicios → Places API (New) → Cuotas**, limitá las consultas por día (por ejemplo, 100).
+5. En Vercel: proyecto → **Settings → Environment Variables** → agregá `GOOGLE_PLACES_KEY` con la clave, para **Production**. Guardá y volvé a publicar (**Deployments → ⋯ → Redeploy**).
+
+La clave queda solo en Vercel: nunca va en el código ni se ve en la web.
 
 ## 6. Fotos
 
@@ -118,6 +121,7 @@ npm test         # tests de la lógica (horario, promos, totales)
 
 Requiere Node `^20.19.0 || >=22.12.0`.
 
+- `api/resenas.ts`: función de Vercel que trae puntaje y reseñas de Google Places (variable `GOOGLE_PLACES_KEY`), con tests en `resenas.test.ts`.
 - `src/lib/logic.ts`: lógica pura (hora argentina, abierto/cerrado, promos activas, totales y descuento) con tests en `logic.test.ts`.
 - `src/motion.ts`: Lenis + ScrollTrigger dentro de `gsap.matchMedia`; con `prefers-reduced-motion` no corre nada.
 - `src/components/reactbits/`: SplitText y AnimatedContent traídos con el CLI de React Bits (no editar a mano).

@@ -52,3 +52,11 @@ export const paso = (p: { unidad: Linea['unidad'] }) => (p.unidad === 'kg' ? 0.5
 
 export const precioTexto = (p: { precio: number | null; unidad: Linea['unidad'] }) =>
   p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${p.unidad === 'kg' ? 'el kg' : 'c/u'}`
+
+/** Lo que devuelve /api/resenas (reseñas reales de Google). */
+export type Resenias = {
+  puntaje: number
+  total: number
+  url: string
+  resenias: { autor: string; autorUrl?: string; foto?: string; estrellas: number; texto: string; cuando?: string }[]
+}
