@@ -3,6 +3,7 @@ import { MENU_DEL_DIA, NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
 import { precioTexto, waLink } from '../lib/logic'
 import AnimatedContent from './reactbits/AnimatedContent/AnimatedContent'
+import { Agregar } from './Agregar'
 import { Encabezado, Foto, IconoWhatsApp } from './ui'
 
 const hoy = () =>
@@ -31,6 +32,7 @@ export function MenuDelDia() {
                     <a href={waLink(NEGOCIO.whatsapp, `Hola! Quiero pedir el menú del día: ${p.nombre}.`)} target="_blank" rel="noopener" className={`${estilos.primario} text-center whitespace-normal!`}>
                       <IconoWhatsApp /> Pedilo por WhatsApp
                     </a>
+                    <Agregar plato={p} oscuro />
                   </div>
                 </div>
               </div>

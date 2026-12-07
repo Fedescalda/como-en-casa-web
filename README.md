@@ -71,7 +71,7 @@ Archivo: `src/data/negocio.json`.
 
 - **horarios**: por día, una lista de turnos `["desde", "hasta"]` en formato 24 h. Un día cerrado queda vacío: `"domingo": []`. Con esto se arma el cartel **Abierto ahora / Cerrado** (en hora argentina).
 - **whatsapp**: número completo con 549 adelante y sin espacios (`5493400446440`). **telefonoVisible** es cómo se muestra.
-- **descuentoEfectivo**: el porcentaje y los días. Se muestra en el inicio y en contacto.
+- **descuentoEfectivo**: el porcentaje y los días. Se muestra en el inicio, en contacto y en la consulta del pedido.
 - **viandas.facturacion**: `true` si facturan, `false` si no, `null` muestra “Consultanos cómo facturamos”.
 - **sitio**: el dominio de la web (`https://www.rotiseriacomoencasa.com.ar`). De acá salen el canonical, la vista previa al compartir el link, los datos para Google, `robots.txt` y `sitemap.xml`. Si cambia el dominio, se cambia solo acá.
 
