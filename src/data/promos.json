@@ -5,7 +5,9 @@
     "bajada": "Encargá con tiempo y llegá a la mesa sin cocinar. Preparamos todo como para la familia.",
     "inicio": "2026-11-25",
     "fin": "2026-12-29",
-    "limites": [],
+    "limites": [
+      "Martes 29 de diciembre"
+    ],
     "items": [
       "Arrollado de pollo · $15.000/kg",
       "Matambre arrollado · $40.000/kg",
