@@ -10,7 +10,7 @@ const BENEFICIOS = [
   ['Comida casera', 'La misma que comemos en casa: guisos, milanesas, pastas, al horno.'],
   ['Entrega puntual', 'Llega a la hora que necesitás, en el turno de tu equipo.'],
   ['Menú que rota', 'Cambia todos los días para que nadie se aburra.'],
-  ['Mejor precio por cantidad', `Desde ${pesos(NEGOCIO.viandas.precio)} por vianda, con bebida, condimentos y cubiertos.`],
+  ['Mejor precio por cantidad', 'Cuantas más viandas, mejor precio. Pedí tu presupuesto.'],
   ['Facturación', facturacion === null ? 'Consultanos cómo facturamos.' : facturacion ? 'Te hacemos la factura.' : 'Por ahora no emitimos factura.'],
 ]
 
@@ -40,10 +40,21 @@ export function Viandas() {
     <section id="viandas" aria-labelledby="viandas-titulo" className="bg-chocolate antialiased px-4 py-16 text-crema sm:px-6 md:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
         <div>
-          <h2 id="viandas-titulo" className="text-3xl font-bold tracking-tight text-balance md:text-5xl">Viandas para empresas</h2>
-          <p className="mt-3 max-w-prose text-lg text-crema/80">
-            Para oficinas, comercios y fábricas de Villa Constitución. Tu equipo come rico y caliente, sin salir a buscar.
+          <p className={`${estilos.antetitulo} text-mostaza`}>Oficinas, comercios y fábricas</p>
+          <h2 id="viandas-titulo" className="mt-2 font-serif text-[clamp(3rem,9vw,5.5rem)] leading-none tracking-[-0.05em] text-balance">Viandas para empresas.</h2>
+          <p className="mt-4 max-w-prose text-lg text-crema/80">
+            Tu equipo come rico y caliente, sin salir a buscar. Entregamos en toda Villa Constitución.
           </p>
+          <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3 rounded-2xl bg-mostaza p-5 text-espresso">
+            <p className="leading-none">
+              <span className="block text-sm font-semibold">Desde</span>
+              <span className="font-serif text-6xl tracking-[-0.04em]">{pesos(NEGOCIO.viandas.precio)}</span>
+              <span className="ml-1 font-semibold">por vianda</span>
+            </p>
+            <ul className="text-sm font-medium">
+              {NEGOCIO.viandas.incluye.map((i) => <li key={i}>✓ {i}</li>)}
+            </ul>
+          </div>
           <Foto src="/fotos/viandas" alt="Viandas con sándwiches, papas fritas, pollo y ensalada en bandejas" className="mt-6 aspect-[2/1] w-full rounded-2xl" />
           <dl data-reveal-group className="mt-8 grid gap-5 sm:grid-cols-2">
             {BENEFICIOS.map(([t, d]) => (

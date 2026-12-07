@@ -4,7 +4,7 @@ import { Foto } from './ui'
 const CLASICOS = [
   { foto: '/fotos/patamuslos', alt: 'Patamuslos dorados al horno', ante: 'Del horno', titulo: 'Pollo al horno.', texto: 'Patamuslo bien dorado. De esos platos que resuelven el almuerzo sin pensarlo demasiado.' },
   { foto: '/fotos/pastel-de-papa', alt: 'Pastel de papa gratinado en su fuente', ante: 'De la mesa familiar', titulo: 'Pastel de papa.', texto: 'Con la superficie gratinada, como sale del horno de casa.' },
-  { foto: '/fotos/viandas', alt: 'Viandas con distintos platos y guarniciones', ante: 'Para el equipo', titulo: 'Viandas.', texto: 'Plato principal con guarnición y bebida. Consultanos por viandas para tu empresa.', link: ['#viandas', 'Mirá las viandas para empresas'] },
+  { foto: '/fotos/milanesas', alt: 'Milanesas doradas en la bandeja', ante: 'De siempre', titulo: 'Milanesas.', texto: 'De pollo, merluza o carne. Crocantes por fuera, como las de casa.', link: ['#carta', 'Ver la carta completa'] },
 ]
 
 /**

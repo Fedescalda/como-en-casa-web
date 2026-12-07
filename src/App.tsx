@@ -25,10 +25,10 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <Cocina />
         <MenuDelDia />
-        <Carta />
         <Viandas />
+        <Cocina />
+        <Carta />
         <Promos />
         <Historia />
         <Opiniones />
