@@ -1,7 +1,7 @@
 import { estilos } from '../estilos'
-import { CREDITOS_FOTOS, NEGOCIO } from '../data'
+import { CREDITOS_FOTOS, DESCUENTO, NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { DIAS, NOMBRE_DIA, diasTexto, waLink, type Dia } from '../lib/logic'
+import { DIAS, NOMBRE_DIA, diasTexto, waLink } from '../lib/logic'
 import { EstadoAbierto } from './Header'
 import { Encabezado, IconoWhatsApp } from './ui'
 
@@ -40,10 +40,11 @@ export function Contacto() {
 
           <div className="mt-8 space-y-3 text-crema/85">
             <p><strong className="text-crema">Delivery:</strong> {NEGOCIO.zonaDelivery}.</p>
-            <p>
-              <strong className="text-crema">{NEGOCIO.descuentoEfectivo.porcentaje}% de descuento pagando en efectivo en el local</strong>,{' '}
-              {diasTexto(NEGOCIO.descuentoEfectivo.dias as Dia[])}.
-            </p>
+            {DESCUENTO.dias.length > 0 && (
+              <p>
+                <strong className="text-crema">{DESCUENTO.porcentaje}% de descuento pagando en efectivo en el local</strong>, {diasTexto(DESCUENTO.dias)}.
+              </p>
+            )}
           </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

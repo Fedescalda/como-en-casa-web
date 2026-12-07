@@ -3,7 +3,7 @@ import creditosFotos from './data/creditos-fotos.json'
 import menuDelDia from './data/menu-del-dia.json'
 import negocio from './data/negocio.json'
 import promos from './data/promos.json'
-import type { Horarios, Unidad } from './lib/logic'
+import { DIAS, type Dia, type Horarios, type Unidad } from './lib/logic'
 
 export type Plato = {
   id: string
@@ -15,6 +15,11 @@ export type Plato = {
 }
 
 export const NEGOCIO = negocio as typeof negocio & { horarios: Horarios; viandas: { facturacion: boolean | null } }
+/** Descuento pagando en efectivo en el local. Un día mal escrito se ignora; sin días, el descuento no se muestra. */
+export const DESCUENTO = {
+  porcentaje: negocio.descuentoEfectivo.porcentaje,
+  dias: (negocio.descuentoEfectivo.dias as string[]).filter((d): d is Dia => (DIAS as string[]).includes(d)),
+}
 export const CARTA = carta as { id: string; nombre: string; platos: Plato[] }[]
 export const MENU_DEL_DIA: Plato & { fecha: string } = { id: 'menu-del-dia', ...menuDelDia, unidad: menuDelDia.unidad as Plato['unidad'] }
 export const PROMOS = promos
