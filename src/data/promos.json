@@ -4,15 +4,17 @@
     "titulo": "Navidad y Fin de Año",
     "bajada": "Encargá con tiempo y llegá a la mesa sin cocinar. Preparamos todo como para la familia.",
     "inicio": "2026-11-25",
-    "fin": "2026-12-28",
+    "fin": "2026-12-29",
     "limites": [],
     "items": [
-      "Vitel toné",
-      "Matambre de carne",
-      "Matambre de cerdo",
-      "Lechón",
-      "Ensaladas",
-      "Postres"
+      "Arrollado de pollo · $15.000/kg",
+      "Matambre arrollado · $40.000/kg",
+      "Ensalada rusa · $15.000/kg",
+      "Mayonesa de ave · $20.000/kg",
+      "Pollo relleno · $25.000/kg",
+      "Vitel toné · $40.000/kg",
+      "Torre de panqueques · $18.000/kg",
+      "Arrollado de puré · $15.000/kg"
     ],
     "foto": "/fotos/matambre-cerdo",
     "mensaje": "Hola! Quiero encargar para las fiestas:"
