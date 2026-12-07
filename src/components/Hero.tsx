@@ -1,9 +1,55 @@
+import { useEffect, useRef, useState } from 'react'
 import { estilos } from '../estilos'
-import SplitText from './reactbits/SplitText/SplitText'
 import { NEGOCIO, PROMOS } from '../data'
 import { promosActivas, waLink } from '../lib/logic'
 import { useAhora } from '../hooks'
 import { Foto, IconoWhatsApp } from './ui'
+
+// El video del horno aparece solo si existe src/assets/empanadas-horno.mp4; si no, queda la foto.
+const VIDEO = Object.values(
+  import.meta.glob<string>('../assets/empanadas-horno.mp4', { eager: true, query: '?url', import: 'default' }),
+)[0]
+
+function VideoHorno() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [estado, setEstado] = useState<'pausa' | 'play' | 'error'>('pausa')
+  const [visto, setVisto] = useState(false)
+  useEffect(() => {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)')
+    const v = ref.current!
+    if (!quieto.matches) v.play().catch(() => {})
+    const alCambiar = () => quieto.matches && v.pause()
+    quieto.addEventListener('change', alCambiar)
+    return () => quieto.removeEventListener('change', alCambiar)
+  }, [])
+  if (estado === 'error') return null
+  return (
+    <>
+      <video
+        ref={ref}
+        id="video-horno"
+        src={VIDEO}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        onPlaying={() => { setEstado('play'); setVisto(true) }}
+        onPause={() => setEstado('pausa')}
+        onError={() => setEstado('error')}
+        className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${visto ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <button
+        type="button"
+        aria-controls="video-horno"
+        onClick={() => (ref.current!.paused ? ref.current!.play().catch(() => {}) : ref.current!.pause())}
+        className="absolute right-3 bottom-3 min-h-11 rounded-full border border-crema/60 bg-espresso/90 px-4 text-sm font-semibold"
+      >
+        {estado === 'play' ? 'Pausar video' : 'Ver video'}
+      </button>
+    </>
+  )
+}
 
 export function Hero() {
   const promo = promosActivas(PROMOS, useAhora().fecha)[0]
@@ -14,36 +60,35 @@ export function Hero() {
           Ya tomamos encargos de {promo.titulo}. <span className="underline underline-offset-2">Mirá qué preparamos →</span>
         </a>
       )}
-      <div className="mx-auto grid max-w-5xl gap-8 pb-14 md:grid-cols-2 md:items-center md:gap-10 md:px-6 md:py-16">
-        <div data-hero-foto className="overflow-hidden md:order-2 md:rounded-[2rem]">
-          <Foto src="/fotos/empanadas" alt="Bandeja de empanadas caseras recién horneadas" prioridad className="aspect-[4/3] w-full md:aspect-[4/5]" />
-        </div>
-        <div className="px-4 sm:px-6 md:px-0">
-          <SplitText
-            tag="h1"
-            text="Comida casera como en casa"
-            splitType="words"
-            effect="rise"
-            mask
-            trigger="load"
-            delay={70}
-            duration={0.9}
-            textAlign="left"
-            className="block text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl"
-          />
+      <div className="mx-auto grid max-w-5xl gap-8 px-4 pt-8 pb-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12 md:py-16">
+        <div>
+          <p data-hero-item className={estilos.antetitulo}>Comida casera · Villa Constitución</p>
+          <h1 data-hero-item className="mt-3 max-w-[8ch] font-serif text-[clamp(3.6rem,13vw,6.5rem)] leading-[0.9] tracking-[-0.05em] text-balance">
+            ¿Qué comemos <em className="text-mostaza">hoy?</em>
+          </h1>
           <p data-hero-item className="mt-5 max-w-md text-lg text-crema/85">
-            Hace más de {NEGOCIO.anios} años que cocinamos en familia en Villa Constitución. Pedí para hoy, encargá para tu equipo o reservá la comida de las fiestas.
+            Empanadas doradas, pollo al horno y platos de los que dan ganas de repetir. Hace más de {NEGOCIO.anios} años que cocinamos en familia.
           </p>
           <div data-hero-item data-hero-ctas className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={waLink(NEGOCIO.whatsapp, 'Hola! Quiero hacer un pedido.')} target="_blank" rel="noopener" className={estilos.primario}>
               <IconoWhatsApp /> Pedí por WhatsApp
             </a>
             <a href="#viandas" className={`${estilos.secundario} hover:bg-crema/10`}>Viandas para empresas</a>
+            <a href="#cocina" className="inline-flex min-h-12 items-center justify-center font-semibold underline underline-offset-4 hover:text-mostaza">Mirá qué cocinamos</a>
           </div>
           <p data-hero-item className="mt-6 text-sm text-crema/75">
             Delivery: {NEGOCIO.zonaDelivery}. De miércoles a sábado, {NEGOCIO.descuentoEfectivo.porcentaje}% de descuento pagando en efectivo.
           </p>
         </div>
+        <figure>
+          <div data-hero-foto className="relative aspect-[1.35/1] overflow-hidden rounded-t-[42%_27%] rounded-b-md bg-marco md:aspect-[1.1/1]">
+            <Foto src="/fotos/empanadas" alt="Empanadas doradas en la bandeja del horno" prioridad className="size-full" />
+            {VIDEO && <VideoHorno />}
+          </div>
+          <figcaption className={`${estilos.antetitulo} flex justify-between gap-4 border-b border-crema/25 py-3 text-mostaza/90`}>
+            <span>De nuestro horno</span><span>Empanadas caseras</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )

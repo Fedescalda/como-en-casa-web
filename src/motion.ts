@@ -28,7 +28,7 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
         gsap.ticker.add(tick)
         gsap.ticker.lagSmoothing(0)
 
-        // Inicio: la foto se asienta y el texto entra en orden (el título lo anima SplitText).
+        // Inicio: la foto se asienta y el texto entra en orden .
         gsap.from('[data-hero-foto] img', { scale: 1.06, duration: 1.1, ease: 'power3.out' })
         gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.35, duration: 0.6, ease: 'power3.out' })
 
@@ -39,6 +39,25 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
             ease: 'none',
             scrollTrigger: { trigger: '#inicio', start: 'top top', end: 'bottom top', scrub: true },
           })
+
+        // Clásicos de la casa: en pantallas grandes la foto queda fija y cambia con cada texto.
+        if (grande) {
+          const cocina = document.querySelector('#cocina')
+          const tomas = gsap.utils.toArray<HTMLElement>('[data-toma]')
+          gsap.set(cocina, { attr: { 'data-galeria': '' } })
+          const mostrarToma = (i: number) =>
+            tomas.forEach((t, j) => {
+              t.classList.toggle('opacity-0', i !== j)
+              t.classList.toggle('scale-104', i !== j)
+            })
+          // Se muestra la foto del último texto cuyo borde superior pasó la mitad de la pantalla.
+          const capitulos = gsap.utils.toArray<HTMLElement>('[data-capitulo]')
+          ScrollTrigger.create({
+            trigger: cocina,
+            onUpdate: () =>
+              mostrarToma(Math.max(0, capitulos.findLastIndex((c) => c.getBoundingClientRect().top <= innerHeight / 2))),
+          })
+        }
 
         // Entradas al hacer scroll: solo opacidad + slide corto (sin visibility:hidden, así Tab sigue llegando).
         const mostrar = (els: Element[]) =>
