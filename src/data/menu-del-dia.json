@@ -1,8 +1,8 @@
 {
-  "fecha": "2026-12-02",
-  "nombre": "Pastel de papa con queso derretido",
-  "descripcion": "Carne picada bien condimentada, puré cremoso y queso gratinado arriba.",
-  "precio": 18000,
-  "unidad": "kg",
-  "foto": "/fotos/pastel-de-papa"
+  "fecha": "2026-12-07",
+  "nombre": "Patamuslo con guarnición",
+  "descripcion": "Patamuslo al horno bien dorado, con guarnición.",
+  "precio": 9000,
+  "unidad": "unidad",
+  "foto": "/fotos/patamuslos"
 }
