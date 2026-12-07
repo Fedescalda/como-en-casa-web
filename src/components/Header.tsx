@@ -1,7 +1,7 @@
-import { useCart } from '../cart-context'
 import { NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { estaAbierto } from '../lib/logic'
+import { estaAbierto, waLink } from '../lib/logic'
+import { IconoWhatsApp } from './ui'
 
 const LINKS = [
   ['#menu-del-dia', 'Menú del día'],
@@ -26,7 +26,6 @@ export function EstadoAbierto({ className = '' }: { className?: string }) {
 }
 
 export function Header() {
-  const { items, setAbierto } = useCart()
   return (
     <header className="sticky top-0 z-30 bg-chocolate/95 text-crema antialiased backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4 sm:px-6">
@@ -41,14 +40,13 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <button
-          type="button"
-          onClick={() => setAbierto(true)}
-          className="ml-auto flex min-h-11 items-center gap-2 rounded-full border border-crema/40 px-4 text-sm font-semibold hover:bg-crema/10 lg:ml-4"
+        <a
+          href={waLink(NEGOCIO.whatsapp, 'Hola! Quiero hacer una consulta.')}
+          target="_blank" rel="noopener"
+          className="ml-auto flex min-h-11 items-center gap-2 rounded-lg border border-crema/40 px-4 text-sm font-semibold hover:bg-crema/10 lg:ml-4"
         >
-          Pedido
-          <span className="grid min-w-6 place-items-center rounded-full bg-caramelo px-1.5 text-espresso">{items.length}</span>
-        </button>
+          <IconoWhatsApp /> Consultar
+        </a>
       </div>
     </header>
   )

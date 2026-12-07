@@ -2,14 +2,14 @@ import carta from './data/carta.json'
 import menuDelDia from './data/menu-del-dia.json'
 import negocio from './data/negocio.json'
 import promos from './data/promos.json'
-import type { Horarios, Linea } from './lib/logic'
+import type { Horarios, Unidad } from './lib/logic'
 
 export type Plato = {
   id: string
   nombre: string
   descripcion?: string
   precio: number | null
-  unidad: Linea['unidad']
+  unidad: Unidad
   foto?: string
 }
 

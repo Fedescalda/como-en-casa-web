@@ -1,10 +1,8 @@
-import { useCart } from '../cart-context'
 import { estilos } from '../estilos'
 import { MENU_DEL_DIA, NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { cantidadTexto, precioTexto, waLink } from '../lib/logic'
+import { precioTexto, waLink } from '../lib/logic'
 import AnimatedContent from './reactbits/AnimatedContent/AnimatedContent'
-import { Stepper } from './Stepper'
 import { Encabezado, Foto, IconoWhatsApp } from './ui'
 
 const hoy = () =>
@@ -13,8 +11,6 @@ const hoy = () =>
 export function MenuDelDia() {
   const p = MENU_DEL_DIA
   const deHoy = p.fecha === useAhora().fecha
-  const cantidad = useCart().items.find((i) => i.plato.id === p.id)?.cantidad
-  const pedido = cantidad ? `${cantidadTexto(cantidad, p.unidad)} de ${p.nombre}` : p.nombre
   return (
     <section id="menu-del-dia" aria-labelledby="menu-titulo" className="px-4 py-16 sm:px-6 md:py-28">
       <div className="mx-auto max-w-5xl">
@@ -32,10 +28,9 @@ export function MenuDelDia() {
                   {p.descripcion && <p className="mt-3 text-lg text-tiza/80">{p.descripcion}</p>}
                   <p className="mt-5 border-t border-dashed border-tiza/30 pt-5 font-tiza text-4xl">{precioTexto(p)}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a href={waLink(NEGOCIO.whatsapp, `Hola! Quiero pedir el menú del día: ${pedido}.`)} target="_blank" rel="noopener" className={`${estilos.primario} text-center whitespace-normal!`}>
+                    <a href={waLink(NEGOCIO.whatsapp, `Hola! Quiero pedir el menú del día: ${p.nombre}.`)} target="_blank" rel="noopener" className={`${estilos.primario} text-center whitespace-normal!`}>
                       <IconoWhatsApp /> Pedilo por WhatsApp
                     </a>
-                    <Stepper plato={p} oscuro />
                   </div>
                 </div>
               </div>

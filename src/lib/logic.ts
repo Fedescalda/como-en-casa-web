@@ -30,25 +30,13 @@ export function promosActivas<T extends { inicio: string; fin: string }>(promos:
   return promos.filter((p) => p.inicio <= fecha && fecha <= p.fin)
 }
 
-export type Linea = { nombre: string; precio: number; cantidad: number; unidad: 'kg' | 'unidad' }
-
-export function totales(lineas: Linea[], descuentoPct: number) {
-  const subtotal = Math.round(lineas.reduce((s, l) => s + l.precio * l.cantidad, 0))
-  const descuento = Math.round((subtotal * descuentoPct) / 100)
-  return { subtotal, descuento, total: subtotal - descuento }
-}
+export type Unidad = 'kg' | 'unidad'
 
 export const pesos = (n: number) =>
   new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n)
 
-export const cantidadTexto = (c: number, u: 'kg' | 'unidad') =>
-  u === 'kg' ? `${String(c).replace('.', ',')} kg` : `${c} u.`
-
 export const waLink = (numero: string, texto: string) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`
 
-/** Los platos por kilo se piden de a medio kilo; el resto, por unidad. */
-export const paso = (p: { unidad: Linea['unidad'] }) => (p.unidad === 'kg' ? 0.5 : 1)
-
-export const precioTexto = (p: { precio: number | null; unidad: Linea['unidad'] }) =>
+export const precioTexto = (p: { precio: number | null; unidad: Unidad }) =>
   p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${p.unidad === 'kg' ? 'el kg' : 'c/u'}`

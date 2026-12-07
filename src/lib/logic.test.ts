@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ahoraAR, estaAbierto, promosActivas, totales, type Horarios } from './logic.ts'
+import { ahoraAR, estaAbierto, promosActivas, type Horarios } from './logic.ts'
 
 const h = {
   domingo: [], lunes: [['10:00', '14:00'], ['19:00', '22:00']], martes: [], miercoles: [],
@@ -26,7 +26,3 @@ test('promos activas incluyen inicio y fin', () => {
   assert.equal(promosActivas(p, '2027-01-01').length, 0)
 })
 
-test('totales con descuento y medio kilo', () => {
-  const t = totales([{ nombre: 'a', precio: 18000, cantidad: 0.5, unidad: 'kg' }, { nombre: 'b', precio: 2000, cantidad: 6, unidad: 'unidad' }], 10)
-  assert.deepEqual(t, { subtotal: 21000, descuento: 2100, total: 18900 })
-})
