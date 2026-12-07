@@ -15,10 +15,10 @@ export function EstadoAbierto({ className = '' }: { className?: string }) {
   const abierto = estaAbierto(NEGOCIO.horarios, useAhora())
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold text-tiza transition-colors duration-700 ${abierto ? 'bg-oliva' : 'bg-tiza/15'} ${className}`}>
-      {/* Abierto: el punto late con una onda. Cerrado: el punto se apaga y prende despacio. */}
+      {/* Abierto: el punto late con una onda. Cerrado: el punto se apaga y prende despacio. Unos segundos y se queda quieto. */}
       <span aria-hidden="true" className="relative grid size-2 place-items-center">
-        {abierto && <span className="absolute inset-0 rounded-full bg-mostaza motion-safe:animate-ping" />}
-        <span className={`relative size-2 rounded-full ${abierto ? 'bg-mostaza' : 'bg-tiza/50 motion-safe:animate-pulse'}`} />
+        {abierto && <span className="absolute inset-0 rounded-full bg-mostaza motion-safe:animate-[ping_1s_cubic-bezier(0,0,0.2,1)_5]" />}
+        <span className={`relative size-2 rounded-full ${abierto ? 'bg-mostaza' : 'bg-tiza/50 motion-safe:animate-[pulse_2s_ease-in-out_3]'}`} />
       </span>
       {abierto ? 'Abierto ahora' : 'Cerrado'}
     </span>
