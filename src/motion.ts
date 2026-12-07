@@ -29,8 +29,40 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
         gsap.ticker.lagSmoothing(0)
 
         // Inicio: la foto se asienta y el texto entra en orden .
-        gsap.from('[data-hero-foto] img', { scale: 1.06, duration: 1.1, ease: 'power3.out' })
-        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.35, duration: 0.6, ease: 'power3.out' })
+        gsap.from('[data-palabra]', { yPercent: 110, stagger: 0.09, duration: 1, ease: 'power4.out', delay: 0.1 })
+        gsap.from('[data-hero-foto]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'power4.inOut', clearProps: 'clipPath' })
+        gsap.from('[data-hero-foto] img', { scale: 1.2, duration: 1.6, ease: 'power3.out' })
+        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.45, duration: 0.6, ease: 'power3.out' })
+
+        // Títulos de sección: suben desde su máscara; la línea de abajo se dibuja de izquierda a derecha.
+        // El estado inicial se aplica recién al entrar: si algo falla, el título queda visible.
+        ScrollTrigger.batch('[data-titulo]', {
+          start: 'top 92%', once: true,
+          onEnter: (els) => gsap.fromTo(els, { yPercent: 105 }, { yPercent: 0, duration: 1, ease: 'power4.out', stagger: 0.1 }),
+        })
+        ScrollTrigger.batch('[data-linea]', {
+          start: 'top 95%', once: true,
+          onEnter: (els) => gsap.fromTo(els, { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power3.inOut', delay: 0.15 }),
+        })
+
+        // Fotos grandes: se descubren de abajo hacia arriba mientras la imagen se asienta.
+        gsap.utils.toArray<HTMLElement>('[data-revela-foto]').forEach((caja) => {
+          gsap.timeline({ scrollTrigger: { trigger: caja, start: 'top 85%', once: true } })
+            .from(caja, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'power4.inOut', clearProps: 'clipPath' })
+            .from(caja.querySelector('img'), { scale: 1.18, duration: 1.4, ease: 'power3.out' }, 0)
+        })
+
+        // Guirnaldas de las fiestas: los focos se prenden en cadena y titilan unos segundos (menos de 5, WCAG 2.2.2).
+        gsap.utils.toArray<HTMLElement>('[data-guirnalda]').forEach((g) => {
+          const focos = g.querySelectorAll('[data-foco]')
+          gsap.timeline({ scrollTrigger: { trigger: g, start: 'top 90%', once: true } })
+            .from(focos, { opacity: 0.15, duration: 0.25, stagger: { amount: 1 } })
+            .to(focos, { opacity: 0.3, duration: 0.35, ease: 'sine.inOut', stagger: { amount: 2, from: 'random', repeat: 3, yoyo: true } }, '>-0.2')
+        })
+
+        // Cinta de platos: se desliza solo mientras está a la vista.
+        const cinta = gsap.to('[data-cinta]', { xPercent: -50, duration: 45, ease: 'none', repeat: -1, paused: true })
+        ScrollTrigger.create({ trigger: '[data-cinta]', onToggle: (st) => (st.isActive ? cinta.play() : cinta.pause()) })
 
         // Leve parallax de la foto del inicio, solo en pantallas grandes.
         if (grande)

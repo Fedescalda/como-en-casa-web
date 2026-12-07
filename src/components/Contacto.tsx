@@ -3,7 +3,7 @@ import { NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
 import { DIAS, waLink, type Dia } from '../lib/logic'
 import { EstadoAbierto } from './Header'
-import { IconoWhatsApp } from './ui'
+import { Encabezado, IconoWhatsApp } from './ui'
 
 const NOMBRE: Record<Dia, string> = {
   lunes: 'Lunes', martes: 'Martes', miercoles: 'Miércoles', jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo',
@@ -19,7 +19,7 @@ export function Contacto() {
     <section id="contacto" aria-labelledby="contacto-titulo" className="bg-chocolate antialiased px-4 pt-16 pb-32 text-crema sm:px-6 md:pt-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
         <div>
-          <h2 id="contacto-titulo" className="text-3xl font-bold tracking-tight md:text-5xl">Vení o pedí</h2>
+          <Encabezado id="contacto-titulo" oscuro ante="Retiro y delivery" titulo="Pasá por casa." />
           <address className="mt-4 text-lg not-italic">
             {NEGOCIO.direccion}<br />{NEGOCIO.ciudad}, {NEGOCIO.provincia}
           </address>
@@ -64,7 +64,7 @@ export function Contacto() {
           src={mapa}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="aspect-square w-full rounded-3xl border-0 md:aspect-auto md:min-h-[28rem]"
+          className="aspect-square w-full rounded-xl border-0 md:aspect-auto md:min-h-[28rem]"
         />
       </div>
       <p className="mx-auto mt-16 max-w-5xl text-sm text-crema/60">

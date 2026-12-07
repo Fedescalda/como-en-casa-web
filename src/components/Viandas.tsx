@@ -2,7 +2,7 @@ import { estilos } from '../estilos'
 import { useState, type FormEvent } from 'react'
 import { NEGOCIO } from '../data'
 import { pesos, waLink } from '../lib/logic'
-import { Foto, IconoWhatsApp } from './ui'
+import { Encabezado, Foto, IconoWhatsApp } from './ui'
 
 const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado']
 const facturacion = NEGOCIO.viandas.facturacion
@@ -40,12 +40,8 @@ export function Viandas() {
     <section id="viandas" aria-labelledby="viandas-titulo" className="bg-chocolate antialiased px-4 py-16 text-crema sm:px-6 md:py-24">
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
         <div>
-          <p className={`${estilos.antetitulo} text-mostaza`}>Oficinas, comercios y fábricas</p>
-          <h2 id="viandas-titulo" className="mt-2 font-serif text-[clamp(3rem,9vw,5.5rem)] leading-none tracking-[-0.05em] text-balance">Viandas para empresas.</h2>
-          <p className="mt-4 max-w-prose text-lg text-crema/80">
-            Tu equipo come rico y caliente, sin salir a buscar. Entregamos en toda Villa Constitución.
-          </p>
-          <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3 rounded-2xl bg-mostaza p-5 text-espresso">
+          <Encabezado id="viandas-titulo" oscuro ante="Oficinas, comercios y fábricas" titulo="Viandas para empresas." bajada="Tu equipo come rico y caliente, sin salir a buscar. Entregamos en toda Villa Constitución." />
+          <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-3 rounded-lg bg-mostaza p-5 text-espresso">
             <p className="leading-none">
               <span className="block text-sm font-semibold">Desde</span>
               <span className="font-serif text-6xl tracking-[-0.04em]">{pesos(NEGOCIO.viandas.precio)}</span>
@@ -55,7 +51,9 @@ export function Viandas() {
               {NEGOCIO.viandas.incluye.map((i) => <li key={i}>✓ {i}</li>)}
             </ul>
           </div>
-          <Foto src="/fotos/viandas" alt="Viandas con sándwiches, papas fritas, pollo y ensalada en bandejas" className="mt-6 aspect-[2/1] w-full rounded-2xl" />
+          <div data-revela-foto className="mt-6 overflow-hidden rounded-lg">
+            <Foto src="/fotos/viandas" alt="Viandas con sándwiches, papas fritas, pollo y ensalada en bandejas" className="aspect-[2/1] w-full" />
+          </div>
           <dl data-reveal-group className="mt-8 grid gap-5 sm:grid-cols-2">
             {BENEFICIOS.map(([t, d]) => (
               <div key={t} data-reveal-item>
@@ -66,7 +64,7 @@ export function Viandas() {
           </dl>
         </div>
 
-        <form onSubmit={enviar} data-reveal className="self-start rounded-3xl bg-crema p-6 text-espresso sm:p-8">
+        <form onSubmit={enviar} data-reveal className="self-start rounded-xl bg-crema p-6 text-espresso sm:p-8">
           <h3 className="text-2xl font-bold">Pedí tu presupuesto</h3>
           <p className="mt-1 text-sm opacity-75">Completá y se abre WhatsApp con el mensaje listo.</p>
           <div className="mt-6 grid gap-4">

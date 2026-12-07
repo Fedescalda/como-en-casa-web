@@ -30,7 +30,7 @@ Archivo: `src/data/menu-del-dia.json`
 
 ## 2. Actualizar precios y la carta
 
-Archivo: `src/data/carta.json`. Está ordenado por categoría (minutas, pastas, carnes, guarniciones, empanadas, postres). Cada plato:
+Archivo: `src/data/carta.json`. Está ordenado por categoría (minutas, pastas, carnes, guarniciones, empanadas). Para sumar una categoría, copiá un bloque entero. Cada plato:
 
 ```json
 { "id": "alitas", "nombre": "Alitas fritas", "precio": 18000, "unidad": "kg", "foto": "/fotos/alitas" }
@@ -61,6 +61,8 @@ Ejemplo para sumar el Día del Padre (copialo dentro de los corchetes `[ ]`, sep
 }
 ```
 
+Si la promo es de Navidad y Año Nuevo, agregale `"fiestas": true`: mientras esté activa aparece una guirnalda de luces arriba de todo y en la tarjeta, el menú dice **Fiestas** y la cinta de platos muestra lo de la promo.
+
 `limites` son las fechas límite para encargar. Si todavía no están definidas, dejalo vacío (`"limites": []`) y el recuadro no aparece.
 
 Para sacar una promo antes de tiempo, cambiá su `fin` a una fecha pasada o borrala.
@@ -71,19 +73,13 @@ Archivo: `src/data/negocio.json`.
 
 - **horarios**: por día, una lista de turnos `["desde", "hasta"]` en formato 24 h. Un día cerrado queda vacío: `"domingo": []`. Con esto se arma el cartel **Abierto ahora / Cerrado** (en hora argentina).
 - **whatsapp**: número completo con 549 adelante y sin espacios (`5493400446440`). **telefonoVisible** es cómo se muestra.
-- **descuentoEfectivo**: el porcentaje y los días. El carrito lo descuenta solo esos días si eligen efectivo.
+- **descuentoEfectivo**: el porcentaje y los días. Se muestra en el inicio, en contacto y en la consulta del pedido.
 - **viandas.facturacion**: `true` si facturan, `false` si no, `null` muestra “Consultanos cómo facturamos”.
 - **sitio**: el dominio de la web (`https://www.rotiseriacomoencasa.com.ar`). De acá salen el canonical, la vista previa al compartir el link, los datos para Google, `robots.txt` y `sitemap.xml`. Si cambia el dominio, se cambia solo acá.
 
 ## 5. Reseñas de Google
 
-Archivo: `src/data/opiniones.json`. Está vacío a propósito (mejor nada que reseñas inventadas). Copiá reseñas reales de Google así:
-
-```json
-[
-  { "nombre": "María G.", "estrellas": 5, "texto": "Las milanesas, impecables. Llegó todo caliente." }
-]
-```
+La franja "¿Ya nos probaste?" lleva a Google para dejar una reseña o ver todas. Los links están en `negocio.json`, en `google`.
 
 ## 6. Fotos
 
@@ -113,12 +109,12 @@ npm install
 npm run dev      # servidor local
 npm run build    # chequeo de tipos + build
 npm run lint     # oxlint
-npm test         # tests de la lógica (horario, promos, totales)
+npm test         # tests de la lógica (horario y promos)
 ```
 
 Requiere Node `^20.19.0 || >=22.12.0`.
 
-- `src/lib/logic.ts`: lógica pura (hora argentina, abierto/cerrado, promos activas, totales y descuento) con tests en `logic.test.ts`.
+- `src/lib/logic.ts`: lógica pura (hora argentina, abierto/cerrado, promos activas, precios) con tests en `logic.test.ts`.
 - `src/motion.ts`: Lenis + ScrollTrigger dentro de `gsap.matchMedia`; con `prefers-reduced-motion` no corre nada.
 - `src/components/reactbits/`: SplitText y AnimatedContent traídos con el CLI de React Bits (no editar a mano).
 - SEO: `vite.config.ts` genera los datos estructurados `Restaurant` desde `negocio.json`.

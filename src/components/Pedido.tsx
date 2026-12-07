@@ -3,23 +3,21 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useCart } from '../cart-context'
 import { NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { cantidadTexto, pesos, totales, waLink, type Dia } from '../lib/logic'
-import { Stepper } from './Stepper'
+import { waLink, type Dia } from '../lib/logic'
 import { IconoWhatsApp } from './ui'
 
 /** Botón flotante de WhatsApp + barra del pedido + hoja con el carrito. */
 export function Pedido() {
-  const { items, abierto, setAbierto, vaciar } = useCart()
+  const { items, alternar, abierto, setAbierto, vaciar } = useCart()
   const dialog = useRef<HTMLDialogElement>(null)
+  // Al quitar un plato su botón desaparece: el foco vuelve a la cruz de cerrar.
+  const cerrar = useRef<HTMLButtonElement>(null)
   const { dia } = useAhora()
   const [entrega, setEntrega] = useState<'delivery' | 'retiro'>('delivery')
   const [pago, setPago] = useState<'efectivo' | 'transferencia'>('efectivo')
 
   const diaConDescuento = NEGOCIO.descuentoEfectivo.dias.includes(dia as Dia)
   const pct = diaConDescuento && pago === 'efectivo' ? NEGOCIO.descuentoEfectivo.porcentaje : 0
-  const lineas = items.map((i) => ({ nombre: i.plato.nombre, precio: i.plato.precio ?? 0, cantidad: i.cantidad, unidad: i.plato.unidad }))
-  const t = totales(lineas, pct)
-  const hayKilos = items.some((i) => i.plato.unidad === 'kg')
 
   // El botón flotante se esconde mientras se ve el de WhatsApp del inicio, así no se superponen.
   const [ctaVisible, setCtaVisible] = useState(true)
@@ -42,15 +40,12 @@ export function Pedido() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const texto = [
-      'Hola! Quiero hacer este pedido:',
-      ...lineas.map((l) => `- ${cantidadTexto(l.cantidad, l.unidad)} ${l.nombre} (${pesos(l.precio * l.cantidad)})`),
-      '',
-      pct ? `Subtotal: ${pesos(t.subtotal)}\nDescuento efectivo ${pct}%: -${pesos(t.descuento)}` : '',
-      `Total${hayKilos ? ' estimado' : ''}: ${pesos(t.total)}`,
+      'Hola! Quiero consultar por este pedido:',
+      ...items.map((p) => `- ${p.nombre}`),
       '',
       `Nombre: ${f.get('nombre')}`,
       entrega === 'delivery' ? `Delivery a: ${f.get('direccion')}` : 'Retiro en el local',
-      `Pago: ${pago === 'efectivo' ? 'Efectivo' : 'Transferencia'}`,
+      `Pago: ${pago === 'efectivo' ? `Efectivo${pct ? ` (${pct}% de descuento)` : ''}` : 'Transferencia'}`,
       f.get('notas') ? `Notas: ${f.get('notas')}` : '',
     ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n').trim()
     window.open(waLink(NEGOCIO.whatsapp, texto), '_blank', 'noopener')
@@ -64,7 +59,7 @@ export function Pedido() {
         aria-label="Escribinos por WhatsApp"
         aria-hidden={ctaVisible}
         tabIndex={ctaVisible ? -1 : 0}
-        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-papel shadow-capa transition duration-300 hover:scale-105 ${ctaVisible ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-espresso shadow-capa transition duration-300 hover:scale-105 ${ctaVisible ? 'pointer-events-none translate-y-4 opacity-0' : ''}`}
       >
         <IconoWhatsApp className="size-7" />
       </a>
@@ -75,8 +70,8 @@ export function Pedido() {
           onClick={() => setAbierto(true)}
           className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 right-22 z-40 flex min-h-14 items-center justify-between rounded-full bg-espresso px-5 font-semibold text-crema antialiased shadow-capa sm:right-auto sm:min-w-80`}
         >
-          <span>Ver pedido ({items.length})</span>
-          <span>{pesos(t.total)}</span>
+          <span>Ver pedido</span>
+          <span className="grid min-w-7 place-items-center rounded-full bg-caramelo px-2 text-espresso">{items.length}</span>
         </button>
       )}
 
@@ -90,7 +85,7 @@ export function Pedido() {
       >
         <div className="sticky top-0 z-10 flex items-center justify-between bg-crema px-5 pt-5 pb-3">
           <h2 id="pedido-titulo" className="text-2xl font-bold">Tu pedido</h2>
-          <button type="button" onClick={() => setAbierto(false)} className="grid size-11 place-items-center rounded-full text-2xl hover:bg-espresso/10" aria-label="Cerrar">×</button>
+          <button ref={cerrar} type="button" onClick={() => setAbierto(false)} className="grid size-11 place-items-center rounded-full text-2xl hover:bg-espresso/10" aria-label="Cerrar">×</button>
         </div>
 
         {items.length === 0 ? (
@@ -101,13 +96,12 @@ export function Pedido() {
         ) : (
           <form onSubmit={enviar} className="px-5 pb-6">
             <ul className="space-y-1">
-              {items.map((i) => (
-                <li key={i.plato.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                  <div>
-                    <p className="font-semibold">{i.plato.nombre}</p>
-                    <p className="text-sm opacity-70">{pesos((i.plato.precio ?? 0) * i.cantidad)}</p>
-                  </div>
-                  <Stepper plato={i.plato} />
+              {items.map((p) => (
+                <li key={p.id} className="flex items-center justify-between gap-2 border-b border-espresso/10 py-2">
+                  <p className="font-semibold">{p.nombre}</p>
+                  <button type="button" onClick={() => { alternar(p); cerrar.current?.focus() }} className="min-h-11 shrink-0 px-2 text-sm underline underline-offset-4 opacity-70">
+                    Quitar <span className="sr-only">{p.nombre}</span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -151,26 +145,17 @@ export function Pedido() {
               <textarea name="notas" rows={2} placeholder="Ej.: sin sal, tocar timbre 2B" className={estilos.campo} />
             </label>
 
-            <dl className="mt-5 space-y-1 rounded-2xl bg-papel p-4">
-              {pct > 0 && (
-                <>
-                  <div className="flex justify-between"><dt>Subtotal</dt><dd>{pesos(t.subtotal)}</dd></div>
-                  <div className="flex justify-between font-semibold text-oliva"><dt>Descuento efectivo {pct}%</dt><dd>−{pesos(t.descuento)}</dd></div>
-                </>
-              )}
-              <div className="flex justify-between text-xl font-bold"><dt>Total{hayKilos && ' estimado'}</dt><dd>{pesos(t.total)}</dd></div>
-            </dl>
-            <p className="mt-2 text-sm opacity-75">
+            <p className="mt-5 rounded-lg bg-papel p-4 text-sm">
+              Como vendemos por peso, por WhatsApp vemos cuánto querés y te pasamos el precio final.{' '}
               {diaConDescuento
                 ? pago === 'efectivo' ? 'Hoy pagando en efectivo tenés el descuento.' : `Si pagás en efectivo hoy tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`
                 : `De miércoles a sábado pagando en efectivo tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`}
-              {hayKilos && ' Los platos por kilo se pesan al prepararlos, así que el total puede variar un poco.'}
             </p>
 
             <button type="submit" className={`${estilos.primario} mt-5 w-full`}>
-              <IconoWhatsApp /> Enviar pedido por WhatsApp
+              <IconoWhatsApp /> Enviar consulta por WhatsApp
             </button>
-            <button type="button" onClick={vaciar} className="mt-3 min-h-11 w-full text-sm underline underline-offset-4 opacity-70">Vaciar pedido</button>
+            <button type="button" onClick={() => { vaciar(); cerrar.current?.focus() }} className="mt-3 min-h-11 w-full text-sm underline underline-offset-4 opacity-70">Vaciar pedido</button>
           </form>
         )}
       </dialog>

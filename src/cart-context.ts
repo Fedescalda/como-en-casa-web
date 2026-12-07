@@ -1,10 +1,10 @@
 import { createContext, useContext } from 'react'
 import type { Plato } from './data'
 
-export type Item = { plato: Plato; cantidad: number }
+/** La lista de platos a consultar: sin cantidades, eso se arregla por WhatsApp. */
 export type Cart = {
-  items: Item[]
-  cambiar: (plato: Plato, delta: 1 | -1) => void
+  items: Plato[]
+  alternar: (plato: Plato) => void
   vaciar: () => void
   abierto: boolean
   setAbierto: (v: boolean) => void
