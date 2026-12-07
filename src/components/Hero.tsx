@@ -27,7 +27,7 @@ export function Hero() {
           <p data-hero-item className="mt-5 max-w-md text-lg text-crema/85">
             Empanadas doradas, pollo al horno y platos de los que dan ganas de repetir. Hace más de {NEGOCIO.anios} años que cocinamos en familia.
           </p>
-          <div data-hero-item className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={waLink(NEGOCIO.whatsapp, 'Hola! Quiero hacer un pedido.')} target="_blank" rel="noopener" data-hero-ctas className={estilos.primario}>
               <IconoWhatsApp /> Pedí por WhatsApp
             </a>

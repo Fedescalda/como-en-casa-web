@@ -91,7 +91,7 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
 
         // Si algo recibe foco antes de entrar en pantalla, se muestra al instante.
         const alFoco = (e: FocusEvent) => {
-          const el = (e.target as Element).closest?.(`${REVEAL}, [data-hero-item]`)
+          const el = (e.target as Element).closest?.(REVEAL)
           if (el) gsap.set(el, { opacity: 1, y: 0 })
         }
         document.addEventListener('focusin', alFoco)
