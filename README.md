@@ -25,12 +25,12 @@ Archivo: `src/data/menu-del-dia.json`
 
 - **fecha**: la de hoy, en formato año-mes-día. Si no coincide con el día, la web no muestra un plato viejo como si fuera de hoy: invita a preguntar por WhatsApp.
 - **precio**: solo números, sin `$` ni puntos (`18000`).
-- **unidad**: `"kg"` (se pide de a medio kilo) o `"unidad"`.
+- **unidad**: `"kg"` (el kg), `"porcion"` (la porción), `"unidad"` (c/u) o `"docena"` (la docena).
 - **foto**: una de las que están en `public/fotos/` (sin el `-480.webp` / `-800.webp` del final). Ver “Fotos” más abajo.
 
 ## 2. Actualizar precios y la carta
 
-Archivo: `src/data/carta.json`. Está ordenado por categoría (minutas, pastas, carnes, guarniciones, empanadas). Para sumar una categoría, copiá un bloque entero. Cada plato:
+Archivo: `src/data/carta.json`. Está ordenado por categoría (pastas, de olla, pollo, carnes, guarniciones, empanadas y pastas crudas). Para sumar una categoría, copiá un bloque entero. Cada plato:
 
 ```json
 { "id": "alitas", "nombre": "Alitas fritas", "precio": 18000, "unidad": "kg", "foto": "/fotos/alitas" }

@@ -30,7 +30,9 @@ export function promosActivas<T extends { inicio: string; fin: string }>(promos:
   return promos.filter((p) => p.inicio <= fecha && fecha <= p.fin)
 }
 
-export type Unidad = 'kg' | 'unidad'
+export type Unidad = 'kg' | 'unidad' | 'porcion' | 'docena'
+
+const POR: Record<Unidad, string> = { kg: 'el kg', unidad: 'c/u', porcion: 'la porción', docena: 'la docena' }
 
 export const pesos = (n: number) =>
   new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n)
@@ -39,4 +41,4 @@ export const waLink = (numero: string, texto: string) =>
   `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`
 
 export const precioTexto = (p: { precio: number | null; unidad: Unidad }) =>
-  p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${p.unidad === 'kg' ? 'el kg' : 'c/u'}`
+  p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${POR[p.unidad]}`

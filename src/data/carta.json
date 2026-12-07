@@ -1,19 +1,40 @@
 [
   {
-    "id": "minutas",
-    "nombre": "Minutas",
-    "platos": [
-      {"id": "milanesas", "nombre": "Milanesas de pollo, merluza o carne", "precio": 30000, "unidad": "kg", "foto": "/fotos/milanesas"},
-      {"id": "alitas", "nombre": "Alitas fritas", "precio": 18000, "unidad": "kg", "foto": "/fotos/alitas"},
-      {"id": "torrejas", "nombre": "Torrejas de distintos sabores", "precio": 18000, "unidad": "kg", "foto": "/fotos/torrejas"},
-      {"id": "tortillas", "nombre": "Tortillas de verdura", "precio": 18000, "unidad": "kg", "foto": "/fotos/tortillas-calabaza"}
-    ]
-  },
-  {
     "id": "pastas",
     "nombre": "Pastas",
     "platos": [
-      {"id": "fideos-estofado", "nombre": "Fideos con salsa y estofado de pollo", "precio": 15000, "unidad": "kg", "foto": "/fotos/fideos-estofado"}
+      {"id": "fideos", "nombre": "Fideos", "precio": 7000, "unidad": "porcion", "foto": "/fotos/fideos-estofado"},
+      {"id": "noquis", "nombre": "Ñoquis", "precio": 7000, "unidad": "porcion", "foto": "/fotos/noquis"},
+      {"id": "sorrentinos", "nombre": "Sorrentinos", "precio": 10000, "unidad": "porcion", "foto": "/fotos/sorrentinos"},
+      {"id": "canelones", "nombre": "Canelones", "descripcion": "Vienen 4 canelones.", "precio": 12000, "unidad": "porcion", "foto": "/fotos/canelones"}
+    ]
+  },
+  {
+    "id": "de-olla",
+    "nombre": "De olla",
+    "platos": [
+      {"id": "fideos-albondigas", "nombre": "Fideos con albóndigas", "precio": 15000, "unidad": "kg", "foto": "/fotos/fideos-albondigas"},
+      {"id": "polenta", "nombre": "Polenta con salsa", "precio": 10000, "unidad": "kg", "foto": "/fotos/polenta"},
+      {"id": "guiso-lentejas", "nombre": "Guiso de lentejas", "precio": 15000, "unidad": "kg", "foto": "/fotos/guiso-lentejas"},
+      {"id": "guiso-carrero", "nombre": "Guiso carrero", "precio": 15000, "unidad": "kg", "foto": "/fotos/guiso-carrero"},
+      {"id": "buseca", "nombre": "Buseca de mondongo", "precio": 15000, "unidad": "kg", "foto": "/fotos/buseca"},
+      {"id": "arroz-alitas", "nombre": "Arroz con alitas", "precio": 15000, "unidad": "kg", "foto": "/fotos/arroz-alitas"},
+      {"id": "arroz-albondigas", "nombre": "Arroz con albóndigas", "precio": 15000, "unidad": "kg", "foto": "/fotos/arroz-albondigas"}
+    ]
+  },
+  {
+    "id": "pollo",
+    "nombre": "Pollo",
+    "platos": [
+      {"id": "pollo-papas", "nombre": "Pollo con papas", "descripcion": "Pollo entero al horno con papas.", "precio": 25000, "unidad": "unidad", "foto": "/fotos/pollo-papas"},
+      {"id": "patamuslos", "nombre": "Patamuslo al horno", "precio": 5000, "unidad": "unidad", "foto": "/fotos/patamuslos"},
+      {"id": "pollo-pizza", "nombre": "Pollo deshuesado a la pizza", "precio": 30000, "unidad": "kg", "foto": "/fotos/pollo-pizza"},
+      {"id": "pollo-disco", "nombre": "Pollo al disco", "precio": 20000, "unidad": "kg", "foto": "/fotos/pollo-disco"},
+      {"id": "pechugas-crema", "nombre": "Pechugas con crema", "precio": 30000, "unidad": "kg", "foto": "/fotos/pechugas-crema"},
+      {"id": "alitas", "nombre": "Alitas fritas", "precio": 18000, "unidad": "kg", "foto": "/fotos/alitas"},
+      {"id": "milanesa-pollo", "nombre": "Milanesas de pollo", "precio": 30000, "unidad": "kg", "foto": "/fotos/milanesas"},
+      {"id": "arroz-amarillo", "nombre": "Arroz amarillo con pollo", "precio": 18000, "unidad": "kg", "foto": "/fotos/arroz-amarillo"},
+      {"id": "nuggets", "nombre": "Nuggets", "precio": 30000, "unidad": "kg", "foto": "/fotos/nuggets"}
     ]
   },
   {
@@ -21,16 +42,30 @@
     "nombre": "Carnes",
     "platos": [
       {"id": "carne-al-horno", "nombre": "Carne de vaca al horno", "precio": 45000, "unidad": "kg", "foto": "/fotos/carne-al-horno"},
-      {"id": "patamuslos", "nombre": "Patamuslo al horno", "precio": 4500, "unidad": "unidad", "foto": "/fotos/patamuslos"},
-      {"id": "papas-rellenas", "nombre": "Papas rellenas con espinaca y cerdo", "precio": 15000, "unidad": "kg", "foto": "/fotos/papas-rellenas"},
-      {"id": "pastel-de-papa", "nombre": "Pastel de papa con queso derretido", "precio": 18000, "unidad": "kg", "foto": "/fotos/pastel-de-papa"}
+      {"id": "carne-cerdo", "nombre": "Carne de cerdo al horno", "descripcion": "Sola, a la pizza o al roquefort.", "precio": 35000, "unidad": "kg", "foto": "/fotos/carne-cerdo"},
+      {"id": "bifes-criolla", "nombre": "Bifes a la criolla", "precio": 25000, "unidad": "kg", "foto": "/fotos/bifes-criolla"},
+      {"id": "milanesa-carne", "nombre": "Milanesas de carne", "precio": 30000, "unidad": "kg", "foto": "/fotos/milanesas"},
+      {"id": "milanesa-merluza", "nombre": "Milanesas de merluza", "precio": 30000, "unidad": "kg", "foto": "/fotos/merluza"},
+      {"id": "rinones", "nombre": "Riñones con papa", "precio": 18000, "unidad": "kg", "foto": "/fotos/rinones"},
+      {"id": "pastel-de-papa", "nombre": "Pastel de papa", "precio": 15000, "unidad": "kg", "foto": "/fotos/pastel-de-papa"},
+      {"id": "lengua", "nombre": "Lengua a la vinagreta", "precio": 25000, "unidad": "kg", "foto": "/fotos/lengua"},
+      {"id": "pizza-carne", "nombre": "Pizza de carne", "precio": 25000, "unidad": "kg", "foto": "/fotos/pizza-carne"}
     ]
   },
   {
     "id": "guarniciones",
     "nombre": "Guarniciones",
     "platos": [
-      {"id": "calabaza-rellena", "nombre": "Calabaza rellena", "precio": 18000, "unidad": "kg", "foto": "/fotos/tortillas-calabaza"}
+      {"id": "papas-horno", "nombre": "Papas al horno", "precio": 18000, "unidad": "kg", "foto": "/fotos/papas-horno"},
+      {"id": "papas-fritas", "nombre": "Papas fritas", "precio": 23000, "unidad": "kg", "foto": "/fotos/papas-fritas"},
+      {"id": "pure-papa", "nombre": "Puré de papa", "precio": 15000, "unidad": "kg", "foto": "/fotos/pure-papa"},
+      {"id": "pure-calabaza", "nombre": "Puré de calabaza", "precio": 20000, "unidad": "kg", "foto": "/fotos/pure-calabaza"},
+      {"id": "bombas-papa", "nombre": "Bombas de papa", "precio": 18000, "unidad": "kg", "foto": "/fotos/bombas-papa"},
+      {"id": "camotes", "nombre": "Camotes", "precio": 18000, "unidad": "kg", "foto": "/fotos/camotes"},
+      {"id": "zapallitos", "nombre": "Zapallitos", "precio": 15000, "unidad": "kg", "foto": "/fotos/zapallitos"},
+      {"id": "berenjenas", "nombre": "Berenjenas", "precio": 18000, "unidad": "kg", "foto": "/fotos/berenjenas"},
+      {"id": "torrejas", "nombre": "Torrejas", "precio": 18000, "unidad": "kg", "foto": "/fotos/torrejas"},
+      {"id": "tortillas", "nombre": "Tortillas", "precio": 18000, "unidad": "kg", "foto": "/fotos/tortillas-calabaza"}
     ]
   },
   {
@@ -38,6 +73,19 @@
     "nombre": "Empanadas",
     "platos": [
       {"id": "empanada", "nombre": "Empanada casera", "descripcion": "Preguntá los gustos del día.", "precio": 2000, "unidad": "unidad", "foto": "/fotos/empanadas"}
+    ]
+  },
+  {
+    "id": "pastas-crudas",
+    "nombre": "Pastas crudas",
+    "platos": [
+      {"id": "fideos-crudos", "nombre": "Fideos crudos", "precio": 10000, "unidad": "kg", "foto": "/fotos/fideos-crudos"},
+      {"id": "noquis-crudos", "nombre": "Ñoquis crudos", "precio": 10000, "unidad": "kg", "foto": "/fotos/noquis-crudos"},
+      {"id": "ravioles-crudos", "nombre": "Ravioles crudos", "precio": 12000, "unidad": "kg", "foto": "/fotos/ravioles-crudos"},
+      {"id": "sorrentinos-crudos", "nombre": "Sorrentinos crudos", "precio": 15000, "unidad": "kg", "foto": "/fotos/sorrentinos-crudos"},
+      {"id": "canelones-crudos", "nombre": "Canelones crudos", "precio": 18000, "unidad": "docena", "foto": "/fotos/canelones-crudos"},
+      {"id": "salsa-chica", "nombre": "Pote de salsa chico", "precio": 5000, "unidad": "unidad", "foto": "/fotos/salsa"},
+      {"id": "salsa-grande", "nombre": "Pote de salsa grande", "precio": 8000, "unidad": "unidad", "foto": "/fotos/salsa"}
     ]
   }
 ]
