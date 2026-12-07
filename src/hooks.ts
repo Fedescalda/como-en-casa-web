@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ahoraAR } from './lib/logic'
+import { PROMOS } from './data'
+import { ahoraAR, promosActivas } from './lib/logic'
 
 /** Hora argentina, actualizada al empezar cada minuto (cartel Abierto/Cerrado, descuento del día). */
 export function useAhora() {
@@ -14,4 +15,9 @@ export function useAhora() {
     return () => clearTimeout(t)
   }, [])
   return ahora
+}
+
+/** La promo de las fiestas activa hoy (con "fiestas": true en promos.json), si hay. */
+export function useFiestas() {
+  return promosActivas(PROMOS, useAhora().fecha).find((p) => 'fiestas' in p && p.fiestas)
 }

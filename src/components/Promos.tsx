@@ -1,16 +1,24 @@
 import { estilos } from '../estilos'
 import { NEGOCIO, PROMOS } from '../data'
-import { useAhora } from '../hooks'
+import { useAhora, useFiestas } from '../hooks'
 import { promosActivas, waLink } from '../lib/logic'
+import { Guirnalda } from './Guirnalda'
 import { Foto, IconoWhatsApp, Seccion } from './ui'
 
 export function Promos() {
   const activas = promosActivas(PROMOS, useAhora().fecha)
+  const fiestas = useFiestas()
   return (
-    <Seccion id="promos" ante="Encargos" titulo="Fechas especiales." bajada="Encargá con anticipación y despreocupate de cocinar.">
+    <Seccion
+      id="promos"
+      ante={fiestas ? 'Encargos para Navidad y Año Nuevo' : 'Encargos'}
+      titulo={fiestas ? 'Las fiestas, como en casa.' : 'Fechas especiales.'}
+      bajada="Encargá con anticipación y despreocupate de cocinar."
+    >
       <div className="grid gap-6">
         {activas.map((p) => (
-          <article key={p.id} data-reveal className="grid overflow-hidden rounded-xl bg-papel md:grid-cols-2">
+          <article key={p.id} data-reveal className="relative grid overflow-hidden rounded-xl bg-papel md:grid-cols-2">
+            {p === fiestas && <div className="absolute inset-x-0 top-0 z-10 bg-linear-to-b from-espresso/60 to-transparent pb-4"><Guirnalda /></div>}
             <div data-revela-foto className="overflow-hidden"><Foto src={p.foto} alt={p.titulo} className="aspect-[4/3] size-full md:aspect-auto" /></div>
             <div className="p-6 sm:p-8">
               <h3 className="font-serif text-4xl tracking-[-0.03em]">{p.titulo}</h3>

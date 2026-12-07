@@ -1,11 +1,13 @@
 import { estilos } from '../estilos'
 import { NEGOCIO, PROMOS } from '../data'
 import { promosActivas, waLink } from '../lib/logic'
-import { useAhora } from '../hooks'
+import { useAhora, useFiestas } from '../hooks'
+import { Guirnalda } from './Guirnalda'
 import { Foto, IconoWhatsApp } from './ui'
 
 export function Hero() {
   const promo = promosActivas(PROMOS, useAhora().fecha)[0]
+  const fiestas = useFiestas()
   return (
     <section id="inicio" className="bg-chocolate antialiased text-crema">
       {promo && (
@@ -13,6 +15,7 @@ export function Hero() {
           Ya tomamos encargos de {promo.titulo}. <span className="underline underline-offset-2">Mirá qué preparamos →</span>
         </a>
       )}
+      {fiestas && <Guirnalda />}
       <div className="mx-auto grid max-w-5xl gap-8 px-4 pt-8 pb-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12 md:py-16">
         <div>
           <p data-hero-item className={estilos.antetitulo}>Comida casera · Villa Constitución</p>

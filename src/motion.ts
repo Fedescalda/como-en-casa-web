@@ -52,6 +52,14 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
             .from(caja.querySelector('img'), { scale: 1.18, duration: 1.4, ease: 'power3.out' }, 0)
         })
 
+        // Guirnaldas de las fiestas: los focos se prenden en cadena y titilan unos segundos (menos de 5, WCAG 2.2.2).
+        gsap.utils.toArray<HTMLElement>('[data-guirnalda]').forEach((g) => {
+          const focos = g.querySelectorAll('[data-foco]')
+          gsap.timeline({ scrollTrigger: { trigger: g, start: 'top 90%', once: true } })
+            .from(focos, { opacity: 0.15, duration: 0.25, stagger: { amount: 1 } })
+            .to(focos, { opacity: 0.3, duration: 0.35, yoyo: true, repeat: 3, ease: 'sine.inOut', stagger: { amount: 2, from: 'random' } }, '>-0.2')
+        })
+
         // Cinta de platos: se desliza solo mientras está a la vista.
         const cinta = gsap.to('[data-cinta]', { xPercent: -50, duration: 45, ease: 'none', repeat: -1, paused: true })
         ScrollTrigger.create({ trigger: '[data-cinta]', onToggle: (st) => (st.isActive ? cinta.play() : cinta.pause()) })

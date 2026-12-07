@@ -1,13 +1,12 @@
 import { useCart } from '../cart-context'
 import { NEGOCIO } from '../data'
-import { useAhora } from '../hooks'
+import { useAhora, useFiestas } from '../hooks'
 import { estaAbierto } from '../lib/logic'
 
 const LINKS = [
   ['#menu-del-dia', 'Menú del día'],
   ['#viandas', 'Viandas para empresas'],
   ['#carta', 'Carta'],
-  ['#promos', 'Encargos'],
   ['#contacto', 'Contacto'],
 ]
 
@@ -26,6 +25,8 @@ export function EstadoAbierto({ className = '' }: { className?: string }) {
 }
 
 export function Header() {
+  // Durante las fiestas el menú las anuncia; el resto del año, las fechas especiales.
+  const links = [...LINKS.slice(0, 3), ['#promos', useFiestas() ? 'Fiestas' : 'Fechas especiales'], ...LINKS.slice(3)]
   const { items, setAbierto } = useCart()
   return (
     <header className="sticky top-0 z-30 bg-chocolate/95 text-crema antialiased backdrop-blur">
@@ -36,7 +37,7 @@ export function Header() {
         <EstadoAbierto />
         <nav aria-label="Secciones" className="ml-auto hidden lg:block">
           <ul className="flex gap-6 font-medium">
-            {LINKS.map(([href, txt]) => (
+            {links.map(([href, txt]) => (
               <li key={href}><a href={href} className="hover:text-mostaza">{txt}</a></li>
             ))}
           </ul>

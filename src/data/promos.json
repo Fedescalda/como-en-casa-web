@@ -19,6 +19,7 @@
       "Arrollado de puré · $15.000/kg"
     ],
     "foto": "/fotos/matambre-cerdo",
-    "mensaje": "Hola! Quiero encargar para las fiestas:"
+    "mensaje": "Hola! Quiero encargar para las fiestas:",
+    "fiestas": true
   }
 ]
