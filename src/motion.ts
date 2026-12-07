@@ -57,7 +57,7 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
           const focos = g.querySelectorAll('[data-foco]')
           gsap.timeline({ scrollTrigger: { trigger: g, start: 'top 90%', once: true } })
             .from(focos, { opacity: 0.15, duration: 0.25, stagger: { amount: 1 } })
-            .to(focos, { opacity: 0.3, duration: 0.35, yoyo: true, repeat: 3, ease: 'sine.inOut', stagger: { amount: 2, from: 'random' } }, '>-0.2')
+            .to(focos, { opacity: 0.3, duration: 0.35, ease: 'sine.inOut', stagger: { amount: 2, from: 'random', repeat: 3, yoyo: true } }, '>-0.2')
         })
 
         // Cinta de platos: se desliza solo mientras está a la vista.
