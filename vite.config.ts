@@ -67,6 +67,10 @@ function creditosFotos(): Plugin {
 `
   return {
     name: 'creditos-fotos',
+    // En desarrollo se sirve igual, así el link del pie también anda con npm run dev.
+    configureServer(server) {
+      server.middlewares.use('/creditos.html', (_req, res) => res.setHeader('Content-Type', 'text/html; charset=utf-8').end(html))
+    },
     generateBundle() {
       if (creditos.length) this.emitFile({ type: 'asset', fileName: 'creditos.html', source: html })
     },
