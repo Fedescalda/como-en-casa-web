@@ -3,6 +3,17 @@
 export type Dia = 'domingo' | 'lunes' | 'martes' | 'miercoles' | 'jueves' | 'viernes' | 'sabado'
 export const DIAS: Dia[] = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado']
 export type Horarios = Record<Dia, [string, string][]>
+export const NOMBRE_DIA: Record<Dia, string> = {
+  lunes: 'Lunes', martes: 'Martes', miercoles: 'Miércoles', jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo',
+}
+
+/** ["miercoles", ..., "sabado"] → "de miércoles a sábado"; si no son seguidos, "los lunes y jueves". */
+export function diasTexto(dias: Dia[]) {
+  const n = dias.map((d) => NOMBRE_DIA[d].toLowerCase())
+  const i = DIAS.indexOf(dias[0])
+  const seguidos = dias.length > 2 && dias.every((d, k) => DIAS[i + k] === d)
+  return seguidos ? `de ${n[0]} a ${n.at(-1)}` : `los ${n.slice(0, -1).join(', ')}${n.length > 1 ? ' y ' : ''}${n.at(-1)}`
+}
 
 export type Ahora = { dia: Dia; minutos: number; fecha: string }
 

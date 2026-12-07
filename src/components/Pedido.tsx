@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useCart } from '../cart-context'
 import { NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { waLink, type Dia } from '../lib/logic'
+import { diasTexto, waLink, type Dia } from '../lib/logic'
 import { IconoWhatsApp } from './ui'
 
 /** Botón flotante de WhatsApp + barra del pedido + hoja con el carrito. */
@@ -149,7 +149,7 @@ export function Pedido() {
               Como vendemos por peso, por WhatsApp vemos cuánto querés y te pasamos el precio final.{' '}
               {diaConDescuento
                 ? pago === 'efectivo' ? 'Hoy pagando en efectivo tenés el descuento.' : `Si pagás en efectivo hoy tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`
-                : `De miércoles a sábado pagando en efectivo tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`}
+                : `Pagando en efectivo en el local, ${diasTexto(NEGOCIO.descuentoEfectivo.dias as Dia[])}, tenés ${NEGOCIO.descuentoEfectivo.porcentaje}% de descuento.`}
             </p>
 
             <button type="submit" className={`${estilos.primario} mt-5 w-full`}>

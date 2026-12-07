@@ -1,12 +1,14 @@
 import { CARTA } from '../data'
 import { precioTexto } from '../lib/logic'
 import { Agregar } from './Agregar'
+import { Descuento } from './Descuento'
 import { Foto, Seccion } from './ui'
 
 /** La carta como en un menú impreso: nombre, puntos guía y precio. */
 export function Carta() {
   return (
-    <Seccion id="carta" ante="Por kilo, por porción o por unidad" titulo="La carta de siempre." bajada="Marcá lo que te interesa y mandanos la consulta por WhatsApp. Como vendemos por peso, la cantidad y el precio final los vemos ahí." className="bg-papel">
+    <Seccion id="carta" ante="Por kilo, por porción o por unidad" titulo="La carta de siempre." bajada="Marcá lo que te interesa y mandanos la consulta por WhatsApp: la cantidad y el precio final los vemos ahí." className="bg-papel">
+      <Descuento className="mb-8 max-w-md" />
       <nav aria-label="Categorías de la carta" className="sticky top-16 z-20 -mx-4 border-b border-marco/20 bg-papel/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
         <ul className="flex gap-6 overflow-x-auto [scrollbar-width:none]">
           {CARTA.map((c) => (
@@ -35,10 +37,11 @@ export function Carta() {
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-baseline gap-2">
+                    {/* Si la columna es angosta (celular chico o dos columnas en tablet) el precio va debajo del nombre. */}
+                    <p className="flex flex-wrap items-baseline gap-x-2 sm:flex-nowrap md:flex-wrap lg:flex-nowrap">
                       <span className="font-semibold text-pretty">{p.nombre}</span>
-                      <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.25em] border-b border-dotted border-marco/50" />
-                      <span className="shrink-0 font-semibold whitespace-nowrap text-chocolate tabular-nums">{precioTexto(p)}</span>
+                      <span aria-hidden="true" className="hidden min-w-6 flex-1 translate-y-[-0.25em] border-b border-dotted border-marco/50 sm:block md:hidden lg:block" />
+                      <span className="w-full shrink-0 font-semibold sm:w-auto md:w-full lg:w-auto whitespace-nowrap text-chocolate tabular-nums">{precioTexto(p)}</span>
                     </p>
                     {p.descripcion && <p className="mt-0.5 text-sm opacity-70">{p.descripcion}</p>}
                     <div className="mt-2"><Agregar plato={p} /></div>

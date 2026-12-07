@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ahoraAR, estaAbierto, precioTexto, promosActivas, type Horarios } from './logic.ts'
+import { ahoraAR, diasTexto, estaAbierto, precioTexto, promosActivas, type Horarios } from './logic.ts'
 
 const h = {
   domingo: [], lunes: [['10:00', '14:00'], ['19:00', '22:00']], martes: [], miercoles: [],
@@ -30,4 +30,9 @@ test('promos activas incluyen inicio y fin', () => {
 test('precio según la unidad', () => {
   assert.equal(precioTexto({ precio: 7000, unidad: 'porcion' }).replace(/\s/g, ' '), '$ 7.000 la porción')
   assert.equal(precioTexto({ precio: 18000, unidad: 'docena' }).replace(/\s/g, ' '), '$ 18.000 la docena')
+})
+
+test('días del descuento en palabras', () => {
+  assert.equal(diasTexto(['miercoles', 'jueves', 'viernes', 'sabado']), 'de miércoles a sábado')
+  assert.equal(diasTexto(['lunes', 'jueves']), 'los lunes y jueves')
 })

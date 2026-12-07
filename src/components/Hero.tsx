@@ -2,6 +2,7 @@ import { estilos } from '../estilos'
 import { NEGOCIO, PROMOS } from '../data'
 import { promosActivas, waLink } from '../lib/logic'
 import { useAhora, useFiestas } from '../hooks'
+import { Descuento } from './Descuento'
 import { Guirnalda } from './Guirnalda'
 import { Foto, IconoWhatsApp } from './ui'
 
@@ -37,9 +38,10 @@ export function Hero() {
             <a href="#viandas" className={`${estilos.secundario} hover:bg-crema/10`}>Viandas para empresas</a>
             <a href="#menu-del-dia" className="inline-flex min-h-12 items-center justify-center font-semibold underline underline-offset-4 hover:text-mostaza">Ver el menú de hoy</a>
           </div>
-          <p data-hero-item className="mt-6 text-sm text-crema/75">
-            Delivery: {NEGOCIO.zonaDelivery}. De miércoles a sábado, {NEGOCIO.descuentoEfectivo.porcentaje}% de descuento pagando en efectivo.
-          </p>
+          <div data-hero-item className="mt-8 max-w-md">
+            <Descuento oscuro />
+            <p className="mt-3 text-sm text-crema/75">Delivery: {NEGOCIO.zonaDelivery}.</p>
+          </div>
         </div>
         <figure>
           <div data-hero-foto className="aspect-[1.35/1] overflow-hidden rounded-t-[42%_27%] rounded-b-md bg-marco md:aspect-[1.1/1]">

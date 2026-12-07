@@ -1,17 +1,13 @@
 import { estilos } from '../estilos'
 import { CREDITOS_FOTOS, NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
-import { DIAS, waLink, type Dia } from '../lib/logic'
+import { DIAS, NOMBRE_DIA, diasTexto, waLink, type Dia } from '../lib/logic'
 import { EstadoAbierto } from './Header'
 import { Encabezado, IconoWhatsApp } from './ui'
 
-const NOMBRE: Record<Dia, string> = {
-  lunes: 'Lunes', martes: 'Martes', miercoles: 'Miércoles', jueves: 'Jueves', viernes: 'Viernes', sabado: 'Sábado', domingo: 'Domingo',
-}
 const direccionCompleta = `${NEGOCIO.direccion}, ${NEGOCIO.ciudad}, ${NEGOCIO.provincia}`
 const mapa = `https://www.google.com/maps?q=${encodeURIComponent(direccionCompleta)}&output=embed`
 const comoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(direccionCompleta)}`
-const diasDescuento = NEGOCIO.descuentoEfectivo.dias.map((d) => NOMBRE[d as Dia].toLowerCase())
 
 export function Contacto() {
   const { dia: hoy, fecha } = useAhora()
@@ -33,7 +29,7 @@ export function Contacto() {
             <tbody>
               {[...DIAS.slice(1), DIAS[0]].map((d) => (
                 <tr key={d} className={d === hoy ? 'font-bold text-mostaza' : 'text-crema/85'}>
-                  <th scope="row" className="py-1 pr-4 font-[inherit]">{NOMBRE[d]}{d === hoy && <span className="sr-only"> (hoy)</span>}</th>
+                  <th scope="row" className="py-1 pr-4 font-[inherit]">{NOMBRE_DIA[d]}{d === hoy && <span className="sr-only"> (hoy)</span>}</th>
                   <td className="py-1">
                     {NEGOCIO.horarios[d].length ? NEGOCIO.horarios[d].map(([a, b]) => `${a} a ${b}`).join(' y ') : 'Cerrado'}
                   </td>
@@ -45,8 +41,8 @@ export function Contacto() {
           <div className="mt-8 space-y-3 text-crema/85">
             <p><strong className="text-crema">Delivery:</strong> {NEGOCIO.zonaDelivery}.</p>
             <p>
-              <strong className="text-crema">{NEGOCIO.descuentoEfectivo.porcentaje}% de descuento en efectivo</strong> los{' '}
-              {diasDescuento.slice(0, -1).join(', ')} y {diasDescuento.at(-1)}.
+              <strong className="text-crema">{NEGOCIO.descuentoEfectivo.porcentaje}% de descuento pagando en efectivo en el local</strong>,{' '}
+              {diasTexto(NEGOCIO.descuentoEfectivo.dias as Dia[])}.
             </p>
           </div>
 

@@ -85,7 +85,7 @@ La franja "¿Ya nos probaste?" lleva a Google para dejar una reseña o ver todas
 
 Van en `public/fotos/`, cada una en dos tamaños webp: `nombre-480.webp` y `nombre-800.webp`. Para convertir una foto del celular: abrí https://squoosh.app, elegí formato **WebP**, calidad ~75, y exportala una vez con 480 px de ancho y otra con 800 px. Subí las dos a `public/fotos/` y usá `"/fotos/nombre"` en el JSON.
 
-Las fotos actuales salen de los flyers y de Instagram de la rotisería.
+Las fotos propias salen de los flyers y de Instagram de la rotisería. Las que no teníamos son fotos libres de Wikimedia Commons: su autor y licencia están en `src/data/creditos-fotos.json` y se muestran al pie de la web. Si cambiás una por una propia, borrá su línea de ese archivo.
 
 ## 7. Publicar
 
