@@ -77,13 +77,17 @@ Archivo: `src/data/negocio.json`.
 
 ## 5. Reseñas de Google
 
-La sección "Lo que dicen en Google" muestra **sola** tu puntaje y las reseñas reales que elige Google (hasta 5, sin editar). Las trae la función `api/resenas.ts`, que corre en Vercel. Se actualiza cada hora. Mientras no esté configurada, la sección invita a dejar una reseña.
+La sección "Lo que dicen en Google" muestra **sola** tu puntaje y las reseñas reales que elige Google (hasta 5, sin editar). Las trae la función `api/resenas.ts`, que corre en Vercel. Mientras no esté configurada, la sección invita a dejar una reseña.
+
+**Costo:** Google no permite guardar las reseñas, así que cada visita que llega a esa parte de la página hace una consulta. Google regala un cupo mensual de consultas (alrededor de 1.000); pasado eso cobra unos USD 25 cada 1.000. Para una rotisería suele alcanzar el cupo gratis, pero poné el límite y la alerta del paso 4.
 
 Para activarla (una sola vez):
-1. Entrá a https://console.cloud.google.com con la cuenta de Google del negocio y creá un proyecto (por ejemplo "Como en Casa web"). Te va a pedir una tarjeta para la cuenta de facturación; Google da un uso gratis por mes que alcanza de sobra para esta web.
+1. Entrá a https://console.cloud.google.com con la cuenta de Google del negocio y creá un proyecto (por ejemplo "Como en Casa web"). Te va a pedir una tarjeta para la cuenta de facturación.
 2. En **APIs y servicios → Biblioteca**, buscá **Places API (New)** y tocá **Habilitar**.
 3. En **APIs y servicios → Credenciales → Crear credenciales → Clave de API**. Después, en esa clave, **Restricciones de API → Restringir clave → Places API (New)** y guardá.
-4. Para no tener sorpresas: en **APIs y servicios → Places API (New) → Cuotas**, limitá las consultas por día (por ejemplo, 100).
+4. Para no tener sorpresas:
+   - En **Facturación → Presupuestos y alertas**, creá un presupuesto (por ejemplo USD 5) con aviso por mail.
+   - En **APIs y servicios → Places API (New) → Cuotas**, bajá los pedidos por minuto de "Get Place" (por ejemplo a 10).
 5. En Vercel: proyecto → **Settings → Environment Variables** → agregá `GOOGLE_PLACES_KEY` con la clave, para **Production**. Guardá y volvé a publicar (**Deployments → ⋯ → Redeploy**).
 
 La clave queda solo en Vercel: nunca va en el código ni se ve en la web.

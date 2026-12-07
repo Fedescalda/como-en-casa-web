@@ -58,5 +58,5 @@ export type Resenias = {
   puntaje: number
   total: number
   url: string
-  resenias: { autor: string; autorUrl?: string; foto?: string; estrellas: number; texto: string; cuando?: string }[]
+  resenias: { autor: string; autorUrl?: string; foto?: string; estrellas: number; texto: string; cuando?: string; url?: string }[]
 }
