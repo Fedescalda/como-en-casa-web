@@ -10,6 +10,18 @@ Todo lo que cambia seguido (menú del día, precios, promos, horarios) está en 
 
 ## 1. Cambiar el menú del día
 
+### Desde una planilla de Google (recomendado)
+
+Se carga desde el celular y la web lo toma sola, sin tocar GitHub.
+
+1. Subí `docs/plantilla-menu-del-dia.xlsx` a Google Drive y abrila con **Hojas de cálculo de Google** (Archivo → Guardar como Hojas de cálculo de Google).
+2. **Archivo → Compartir → Publicar en la web**. Elegí la hoja **Menú** y el formato **Valores separados por comas (.csv)**. Tocá **Publicar** y copiá el link.
+3. Pegá ese link en `src/data/negocio.json`, en `"menuDelDiaPlanilla"`. Esto se hace una sola vez.
+
+Desde ahí, cada día es una fila: **Fecha** (dd/mm/aaaa), **Plato**, **Descripción** (opcional), **Precio** (solo el número), **Unidad** (kg, porción, unidad o docena) y **Foto** (opcional, se elige de la lista). La web muestra la fila con la fecha de hoy, así que se puede dejar cargada la semana entera. Si hoy no hay fila, invita a preguntar por WhatsApp. Google tarda unos 5 minutos en publicar los cambios.
+
+### Desde el archivo (si `menuDelDiaPlanilla` está vacío)
+
 Archivo: `src/data/menu-del-dia.json`
 
 ```json

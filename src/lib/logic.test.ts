@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ahoraAR, diasTexto, estaAbierto, precioTexto, promosActivas, type Horarios } from './logic.ts'
+import { ahoraAR, diasTexto, menuDePlanilla, estaAbierto, precioTexto, promosActivas, type Horarios } from './logic.ts'
 
 const h = {
   domingo: [], lunes: [['10:00', '14:00'], ['19:00', '22:00']], martes: [], miercoles: [],
@@ -35,4 +35,13 @@ test('precio según la unidad', () => {
 test('días del descuento en palabras', () => {
   assert.equal(diasTexto(['miercoles', 'jueves', 'viernes', 'sabado']), 'de miércoles a sábado')
   assert.equal(diasTexto(['lunes', 'jueves']), 'los lunes y jueves')
+})
+
+test('menú del día desde la planilla publicada', () => {
+  const csv = 'Fecha,Plato,Descripción,Precio,Unidad,Foto\r\n07/12/2026,Ñoquis,,7000,porción,\r\n8/12/2026,Patamuslo con guarnición,"Con puré, bien dorado",$9.000,Unidad,patamuslos'
+  assert.deepEqual(menuDePlanilla(csv, '2026-12-08'), {
+    nombre: 'Patamuslo con guarnición', descripcion: 'Con puré, bien dorado', precio: 9000, unidad: 'unidad', foto: '/fotos/patamuslos',
+  })
+  assert.equal(menuDePlanilla(csv, '2026-12-07')?.unidad, 'porcion')
+  assert.equal(menuDePlanilla(csv, '2026-12-09'), null)
 })

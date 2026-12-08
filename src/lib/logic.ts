@@ -53,3 +53,50 @@ export const waLink = (numero: string, texto: string) =>
 
 export const precioTexto = (p: { precio: number | null; unidad: Unidad }) =>
   p.precio === null ? 'Precio a consultar' : `${pesos(p.precio)} ${POR[p.unidad]}`
+
+/** CSV simple (comillas dobles incluidas), como lo publica Google Sheets. */
+export function leerCSV(texto: string): string[][] {
+  const filas: string[][] = [[]]
+  let celda = '', comillas = false
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i]
+    if (comillas) {
+      if (c === '"' && texto[i + 1] === '"') { celda += '"'; i++ }
+      else if (c === '"') comillas = false
+      else celda += c
+    } else if (c === '"') comillas = true
+    else if (c === ',') { filas.at(-1)!.push(celda); celda = '' }
+    else if (c === '\n') { filas.at(-1)!.push(celda.replace(/\r$/, '')); celda = ''; filas.push([]) }
+    else celda += c
+  }
+  filas.at(-1)!.push(celda)
+  return filas
+}
+
+const sinTildes = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase()
+
+/** "8/12/2026", "08/12/2026" o "2026-12-08" → "2026-12-08". */
+export function fechaISO(s: string) {
+  const dmy = s.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`
+  return /^\d{4}-\d{2}-\d{2}$/.test(s.trim()) ? s.trim() : ''
+}
+
+/** De la planilla del menú (Fecha, Plato, Descripción, Precio, Unidad, Foto) toma la fila de `fecha`. */
+export function menuDePlanilla(csv: string, fecha: string) {
+  const [encabezado = [], ...filas] = leerCSV(csv)
+  const col = Object.fromEntries(encabezado.map((h, i) => [sinTildes(h), i]))
+  const dato = (f: string[], k: string) => (f[col[k]] ?? '').trim()
+  const fila = filas.find((f) => fechaISO(dato(f, 'fecha')) === fecha && dato(f, 'plato'))
+  if (!fila) return null
+  const unidad = sinTildes(dato(fila, 'unidad'))
+  const foto = sinTildes(dato(fila, 'foto'))
+  const precio = Number(dato(fila, 'precio').replace(/\D/g, ''))
+  return {
+    nombre: dato(fila, 'plato'),
+    descripcion: dato(fila, 'descripcion') || undefined,
+    precio: precio || null,
+    unidad: (unidad.startsWith('porci') ? 'porcion' : unidad === 'kg' ? 'kg' : unidad === 'docena' ? 'docena' : 'unidad') as Unidad,
+    foto: /^[a-z0-9-]+$/.test(foto) ? `/fotos/${foto}` : undefined,
+  }
+}
