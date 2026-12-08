@@ -23,21 +23,28 @@ export function useFiestas() {
 }
 
 /**
- * Menú del día de hoy, o null si todavía no está cargado.
+ * Menú del día de hoy; null si hoy no hay; undefined mientras se lee la planilla.
  * Si negocio.json tiene `menuDelDiaPlanilla` (la planilla de Google publicada como CSV) sale de ahí;
  * si no, de menu-del-dia.json.
  */
-export function useMenuDelDia(): Plato | null {
+export function useMenuDelDia(): Plato | null | undefined {
   const { fecha } = useAhora()
   const url = NEGOCIO.menuDelDiaPlanilla
-  const [csv, setCsv] = useState('')
+  const [csv, setCsv] = useState<string>()
   useEffect(() => {
     if (!url) return
-    fetch(url, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.text() : ''))
-      .then(setCsv, () => setCsv(''))
+    const leer = () =>
+      fetch(url, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.text() : ''))
+        .then(setCsv, () => setCsv(''))
+    leer()
+    // Si la pestaña quedó abierta desde temprano, al volver a ella se lee de nuevo.
+    const alVolver = () => document.visibilityState === 'visible' && leer()
+    document.addEventListener('visibilitychange', alVolver)
+    return () => document.removeEventListener('visibilitychange', alVolver)
   }, [url, fecha])
   if (!url) return MENU_DEL_DIA.fecha === fecha ? MENU_DEL_DIA : null
+  if (csv === undefined) return undefined
   const m = menuDePlanilla(csv, fecha)
   return m && { id: 'menu-del-dia', ...m }
 }

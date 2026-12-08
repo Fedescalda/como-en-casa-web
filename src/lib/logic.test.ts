@@ -38,7 +38,7 @@ test('días del descuento en palabras', () => {
 })
 
 test('menú del día desde la planilla publicada', () => {
-  const csv = 'Fecha,Plato,Descripción,Precio,Unidad,Foto\r\n07/12/2026,Ñoquis,,7000,porción,\r\n8/12/2026,Patamuslo con guarnición,"Con puré, bien dorado",$9.000,Unidad,patamuslos'
+  const csv = 'Fecha,Plato,Descripción,Precio,Unidad,Foto\r\n07/12/2026,Ñoquis,,7000,porción,\r\n8/12/2026,Patamuslo con guarnición,"Con puré, bien dorado","$9.000,00",Unidad,patamuslos'
   assert.deepEqual(menuDePlanilla(csv, '2026-12-08'), {
     nombre: 'Patamuslo con guarnición', descripcion: 'Con puré, bien dorado', precio: 9000, unidad: 'unidad', foto: '/fotos/patamuslos',
   })

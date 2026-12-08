@@ -91,7 +91,7 @@ export function menuDePlanilla(csv: string, fecha: string) {
   if (!fila) return null
   const unidad = sinTildes(dato(fila, 'unidad'))
   const foto = sinTildes(dato(fila, 'foto'))
-  const precio = Number(dato(fila, 'precio').replace(/\D/g, ''))
+  const precio = Number(dato(fila, 'precio').split(',')[0].replace(/\D/g, '')) // "$ 9.000,50" → 9000
   return {
     nombre: dato(fila, 'plato'),
     descripcion: dato(fila, 'descripcion') || undefined,

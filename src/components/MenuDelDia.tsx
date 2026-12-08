@@ -18,7 +18,9 @@ export function MenuDelDia() {
         <AnimatedContent distance={40} scale={0.97} duration={0.8} threshold={0.15}>
           <article className="mt-8 rounded-xl border-[10px] border-marco bg-pizarra p-6 text-tiza antialiased sm:p-8 md:mt-12 md:p-10">
             <p className="font-tiza text-2xl text-mostaza first-letter:uppercase md:text-3xl">{hoy()}</p>
-            {p ? (
+            {p === undefined ? (
+              <p className="mt-4 font-tiza text-4xl text-tiza/60">Leyendo el pizarrón…</p>
+            ) : p ? (
               <div className={`mt-4 grid gap-6 md:items-center md:gap-10 ${p.foto ? 'md:grid-cols-[1.2fr_1fr]' : ''}`}>
                 {p.foto && (
                   <div data-revela-foto className="overflow-hidden rounded-lg">
