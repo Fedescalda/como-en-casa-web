@@ -19,7 +19,7 @@ export function Promos() {
         {activas.map((p) => (
           <article key={p.id} data-reveal className="relative grid overflow-hidden rounded-xl bg-papel md:grid-cols-2">
             {p === fiestas && <div className="absolute inset-x-0 top-0 z-10 bg-linear-to-b from-espresso/60 to-transparent pb-4"><Guirnalda /></div>}
-            <div data-revela-foto className="overflow-hidden"><Foto src={p.foto} alt={p.titulo} className="aspect-[4/3] size-full md:aspect-auto" /></div>
+            <div data-revela-foto className="overflow-hidden"><Foto src={p.foto} alt="" className="aspect-[4/3] size-full md:aspect-auto" /></div>
             <div className="p-6 sm:p-8">
               <h3 className="font-serif text-4xl tracking-[-0.03em]">{p.titulo}</h3>
               <p className="mt-2 text-lg opacity-80">{p.bajada}</p>
