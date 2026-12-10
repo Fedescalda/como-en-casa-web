@@ -3,7 +3,7 @@ import { CREDITOS_FOTOS, DESCUENTO, NEGOCIO } from '../data'
 import { useAhora } from '../hooks'
 import { DIAS, NOMBRE_DIA, diasTexto, waLink } from '../lib/logic'
 import { EstadoAbierto } from './Header'
-import { Encabezado, IconoWhatsApp } from './ui'
+import { Encabezado, Foto, IconoWhatsApp } from './ui'
 
 const direccionCompleta = `${NEGOCIO.direccion}, ${NEGOCIO.ciudad}, ${NEGOCIO.provincia}`
 const mapa = `https://www.google.com/maps?q=${encodeURIComponent(direccionCompleta)}&output=embed`
@@ -56,13 +56,16 @@ export function Contacto() {
             </a>
           </div>
         </div>
+        <div className="flex flex-col gap-4">
+        <Foto src="/fotos/local" alt="Frente de la Rotisería Como en Casa" className="aspect-[4/3] w-full rounded-xl" />
         <iframe
           title={`Mapa: ${direccionCompleta}`}
           src={mapa}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="aspect-square w-full rounded-xl border-0 md:aspect-auto md:min-h-[28rem]"
+          className="aspect-square w-full rounded-xl border-0 md:aspect-auto md:min-h-[20rem] md:flex-1"
         />
+        </div>
       </div>
       <p className="mx-auto mt-16 max-w-5xl text-sm text-crema/60">
         © {fecha.slice(0, 4)} {NEGOCIO.nombre}. Comida casera en {NEGOCIO.ciudad}.{' '}
