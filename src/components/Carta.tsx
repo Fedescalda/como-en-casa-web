@@ -25,7 +25,7 @@ export function Carta() {
         {CARTA.map((c, i) => (
           <div key={c.id} id={`cat-${c.id}`} className="mb-14 scroll-mt-32 break-inside-avoid">
             <h3 className="flex items-baseline gap-3 font-serif text-4xl tracking-[-0.03em]">
-              <span className="font-sans text-sm font-bold tracking-widest text-caramelo">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-sans text-sm font-bold tracking-widest text-marco">{String(i + 1).padStart(2, '0')}</span>
               {c.nombre}
             </h3>
             <ul data-reveal-group className="mt-4">
