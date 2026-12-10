@@ -32,7 +32,7 @@ export function useMotion(scope: RefObject<HTMLElement | null>) {
         gsap.from('[data-palabra]', { yPercent: 110, stagger: 0.09, duration: 1, ease: 'power4.out', delay: 0.1 })
         gsap.from('[data-hero-foto]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'power4.inOut', clearProps: 'clipPath' })
         gsap.from('[data-hero-foto] img', { scale: 1.2, duration: 1.6, ease: 'power3.out' })
-        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.1, delay: 0.45, duration: 0.6, ease: 'power3.out' })
+        gsap.from('[data-hero-item]', { opacity: 0, y: 16, stagger: 0.08, delay: 0.15, duration: 0.5, ease: 'power3.out' })
 
         // Títulos de sección: suben desde su máscara; la línea de abajo se dibuja de izquierda a derecha.
         // El estado inicial se aplica recién al entrar: si algo falla, el título queda visible.
